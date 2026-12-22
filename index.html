@@ -1,0 +1,872 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Job Application Tracker</title><style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#182230;--muted:#687588;--line:#e4e9f0;--blue:#2457c5;--blue2:#eaf0ff;--green:#16794b;--amber:#a65a08;--red:#b42318;--shadow:0 8px 28px rgba(24,34,48,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:600}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:var(--red)}button.small{padding:6px 9px;font-size:12px}.shell{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#1d3f91;color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:800}.top h1{font-size:22px;margin:1px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:6px;overflow:auto;padding:5px;background:#e9edf4;border-radius:12px;margin-bottom:18px}.tab{white-space:nowrap;border:0;background:transparent;color:#536176}.tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #1a2a4412}.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:28px;font-weight:800;letter-spacing:-.04em;margin:5px 0}.stat-note{font-size:11px;color:var(--muted)}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);border-radius:99px}.pill{display:inline-flex;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:750;background:#eef1f5;color:#4a5565}.pill.green{background:#e7f6ee;color:var(--green)}.pill.blue{background:var(--blue2);color:var(--blue)}.pill.amber{background:#fff3df;color:var(--amber)}.pill.red{background:#ffebe9;color:var(--red)}.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{margin-top:4px;accent-color:var(--blue)}.task.done .taskname{text-decoration:line-through;color:#8993a2}.taskname{font-weight:650}.task small{display:block;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:240px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#536176;font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #d9e0e9;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink)}.field textarea{min-height:76px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.span2{grid-column:span 2}.span3{grid-column:span 3}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}table{width:100%;border-collapse:collapse;min-width:1120px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f9fafc;position:sticky;top:0}td{font-size:12px}tr:last-child td{border-bottom:0}.company{font-weight:750;font-size:13px}.sub{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:34px;color:var(--muted)}.modal{position:fixed;inset:0;background:#10182888;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{background:#fff;border-radius:16px;max-width:850px;width:100%;max-height:92vh;overflow:auto;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialogfoot{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.notice{padding:11px 13px;border-radius:10px;background:#f0f5ff;color:#284b91;font-size:12px}.warning{background:#fff5e8;color:#86500d}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.day{border:1px solid var(--line);border-radius:10px;padding:11px}.day strong{display:block;margin-bottom:5px}.listline{padding:8px 0;border-bottom:1px solid var(--line)}.listline:last-child{border:0}.rate{font-variant-numeric:tabular-nums}.hidden{display:none!important}footer{color:var(--muted);font-size:11px;text-align:center;padding:20px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.week{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:12px}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.week{grid-template-columns:1fr}.stat-value{font-size:24px}}
+:root{color-scheme:dark;--bg:#10151e;--panel:#181f2b;--ink:#e7edf6;--muted:#a0adbe;--line:#303b4c;--blue:#4f8cf8;--blue2:#1a345b;--green:#60d7a0;--amber:#ffc07b;--red:#ff9298;--shadow:0 8px 28px #0002}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:#93bbff;text-underline-offset:3px}button{background:#222c3b;border-color:var(--line);color:var(--ink)}button:hover{border-color:#739bdf;background:#29384e}button.primary{background:#397ce6;border-color:#397ce6;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #9bbfff;outline-offset:2px}.shell{max-width:1580px;padding:24px}.top{padding-bottom:17px;border-bottom:1px solid var(--line)}.brand{gap:14px}.logo{background:#3159a2;color:#fff}.top h1{font-size:25px;letter-spacing:-.03em}.workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#151c27;border:1px solid var(--line);border-radius:14px;padding:12px}.navlist{display:flex;flex-direction:column;gap:4px}.tab{text-align:left;white-space:normal;padding:10px 12px;color:#b4c1d2;border-radius:8px}.tab.active{background:#243c64;color:#d6e6ff;box-shadow:none}.tab:hover{background:#263449}.sidehead{display:flex;align-items:center;justify-content:space-between;margin:18px 6px 8px;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.savedsearch{width:100%;margin-bottom:8px;background:#101723;border:1px solid var(--line);color:var(--ink);padding:9px;border-radius:8px}.savedlist{display:flex;flex-direction:column;gap:5px;max-height:48vh;overflow:auto}.savedlink{display:block;width:100%;text-align:left;padding:8px 10px;background:#192331;border:1px solid transparent;font-weight:600}.savedlink.active{background:#253c60;border-color:#567bb8}.savedlink span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.savedlink .sub{font-weight:400}.main{min-width:0}.card{box-shadow:none}.stats{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-value{font-size:26px}.progress{background:#273343}.pill{background:#333e4d;color:#d1dae7}.pill.green,.status-green{background:#143c30!important;color:#86e8b8!important;border-color:#26654d!important}.pill.blue,.status-blue{background:#183962!important;color:#9cc8ff!important;border-color:#315a88!important}.pill.orange,.status-orange{background:#4b3219!important;color:#ffd090!important;border-color:#82582c!important}.pill.purple,.status-purple{background:#382958!important;color:#dcc2ff!important;border-color:#694d9c!important}.pill.red,.status-red{background:#49252e!important;color:#ffadb5!important;border-color:#7d424d!important}.pill.gray,.status-gray{background:#303947!important;color:#c5cedb!important;border-color:#546071!important}.pill.amber{background:#48321e;color:#ffc07b}.status-select{width:auto;max-width:100%;min-width:100px;border-radius:8px;border:1px solid var(--line);padding:7px 9px;font-size:12px;font-weight:700}.status-select option{color:var(--ink);background:#18212e}.status-select option.status-blue{color:#9cc8ff}.field label{color:#c3ccda}.field input,.field select,.field textarea,.toolbar input,.toolbar select{background:#101723;border-color:#394658;color:var(--ink)}input::placeholder,textarea::placeholder{color:#8091a6}.field textarea{min-height:110px;white-space:pre-wrap}.field input[type=date]{min-height:41px}.field select.status-select{font-size:14px}.dialog,.tablewrap{background:var(--panel)}th{background:#202a37;color:#b3c0d1;position:static}td{vertical-align:middle}.notice{background:#1c304b;color:#b8d3ff;border:1px solid #355985}.warning{background:#402c1c;color:#ffd099;border-color:#78502c}.modal{background:#05080dc9}.dialog{border:1px solid var(--line)}.task.done .taskname{color:#8d9bb0}.compacttable{min-width:620px}.recenttable{min-width:680px}.recenttable td{font-size:13px}.metrics-table td{font-size:13px}.metricverdict{white-space:nowrap}.record-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}.record-head h2{font-size:24px;margin:0}.record-head .eyebrow{font-size:10px}.fold{border:1px solid var(--line);background:#19212e;border-radius:12px;margin:13px 0;overflow:hidden}.fold summary{cursor:pointer;padding:15px 17px;font-weight:700;color:#e0e8f4;background:#202b3b}.fold summary:hover{background:#26364b}.foldbody{padding:16px}.fold textarea{resize:vertical;width:100%;min-height:130px;max-height:none;overflow:hidden;background:#101723;border:1px solid #394658;color:var(--ink);border-radius:9px;padding:12px;font:14px/1.65 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;display:block}.fold .muted{margin:0 0 10px}.fold .actions{margin-top:10px}.qa p{margin-bottom:0;line-height:1.65}.recordform .formgrid{margin-top:16px}.outcome-box{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;gap:15px;flex-wrap:wrap;align-items:center}.outcome-box label{color:#d3deec}.outcome-box input{accent-color:var(--blue)}.foot-actions{display:flex;justify-content:space-between;gap:10px;margin-top:17px}.save-indicator{font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}.save-indicator:before{content:"";height:8px;width:8px;border-radius:50%;background:#5ec99b}.save-indicator.error:before{background:#ff777d}.compact{font-size:12px}.sectiongap{margin-top:14px}.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.data-grid .card p{color:var(--muted)}.empty{padding:25px 12px}.linkbutton{background:none;border:none;padding:0;color:#93bbff;font-weight:650;text-align:left;text-decoration:underline;text-underline-offset:3px}.linkbutton:hover{background:none}.count{color:#9bb0cd}.record-id{word-break:break-word}nav .tab{border:0}.sticky{position:sticky;top:0}
+@media(max-width:1200px){.stats{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.workspace{grid-template-columns:200px minmax(0,1fr);gap:12px}.shell{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}.span3{grid-column:span 2}.record-head{position:static}.data-grid{grid-template-columns:1fr}}@media(max-width:680px){.workspace{display:block}.sidebar{position:static;max-height:none;margin-bottom:14px}.navlist{flex-direction:row;flex-wrap:wrap}.savedlist{max-height:170px}.record-head{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.week{grid-template-columns:1fr}.top .actions{width:100%}.top h1{font-size:21px}}
+a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #4c6488;border-radius:9px;background:#222f43;padding:9px 12px;color:#c5dbff;font-weight:650}
+a.button:hover{background:#304562;border-color:#769bd2}
+.sidehead span:first-child{max-width:175px}
+.record-head .actions{flex-shrink:0}
+
+/* Persistent, high-contrast scroll tracks across all panels. */
+*{scrollbar-width:auto;scrollbar-color:#758ba7 #1b2635}
+*::-webkit-scrollbar{width:13px;height:13px}
+*::-webkit-scrollbar-track{background:#1b2635;border-radius:8px}
+*::-webkit-scrollbar-thumb{background:#758ba7;border:3px solid #1b2635;border-radius:9px;min-height:32px}
+*::-webkit-scrollbar-thumb:hover{background:#a1b8d5}
+html{scrollbar-gutter:stable;scroll-behavior:auto}
+.tablewrap{scrollbar-gutter:stable}
+.followup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.followup-box{padding:14px;border:1px solid var(--line);background:#192433;border-radius:11px}
+.followup-box .row{flex-wrap:wrap}
+.followup-box p{margin:9px 0}
+.template-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;padding:13px;border:1px solid var(--line);border-radius:8px;background:#131c29;color:var(--ink);max-height:300px;overflow-y:auto;scrollbar-gutter:stable}
+.schedule-controls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#192433;padding:14px;border:1px solid var(--line);border-radius:10px}
+.schedule-controls .wide{grid-column:1/-1}
+.schedule-controls .field{min-width:0}
+.schedule-controls .actions{align-items:center;flex-wrap:wrap}
+.field input[readonly]{background:#202e41;color:#a9c7eb}
+#scheduleInfo{margin:0;color:#b0c8e7;font-size:12px;line-height:1.55}
+#recordFeedback{min-height:18px}
+@media(min-width:681px){
+ html,body{height:100%;overflow:hidden;scrollbar-gutter:auto}
+ .shell{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;gap:12px}
+ .top{flex:0 0 auto;margin-bottom:0}
+ .workspace{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ .sidebar{position:relative;top:0;max-height:none;min-height:0;overflow-y:scroll;scrollbar-gutter:stable}
+ .main{min-height:0;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;padding-right:8px}
+ .savedlist{max-height:none;overflow:visible}
+}
+@media(max-width:680px){html{overflow-y:scroll} .followup-grid,.schedule-controls{grid-template-columns:minmax(0,1fr)} .savedlist{overflow-y:scroll;scrollbar-gutter:stable}}
+
+/* Dashboard schedule and alerts. */
+.attention-panel{border:1px solid #34475e;background:#192331}
+.attention-panel.has-overdue{border-color:#98515a;background:#2d2029}
+.attention-head{align-items:flex-start;gap:10px}
+.attention-head p{margin:5px 0 0}
+.attention-list,.calendar-day-list{max-height:320px;overflow:auto;scrollbar-gutter:stable}
+.attention-list:empty{display:none}
+.attention-row,.agenda-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(170px,1.45fr) auto;align-items:start;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.attention-row .pill,.agenda-row .pill{justify-self:end;white-space:nowrap}
+.attention-panel .attention-list{margin-top:12px}
+.attention-panel .fold{margin-bottom:0}
+.calendar-heading h2,.calendar-month-row h3,.calendar-agenda h3{margin:0}
+.calendar-heading p{margin:6px 0 0}
+.calendar-controls{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.calendar-controls button{min-width:34px;min-height:34px}
+.calendar-month-row{margin:16px 0 10px}
+.calendar-month-row h3{font-size:19px}
+.calendar-legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.cal-key{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px}
+.cal-key:before{content:"";width:7px;height:7px;display:inline-block;border-radius:50%;background:currentColor}
+.cal-overdue{color:#ffb7bc;background:#4b2730;border-color:#82515a}
+.cal-followup{color:#ffd29c;background:#4a351e;border-color:#805c31}
+.cal-action{color:#ddc8ff;background:#392a54;border-color:#614a89}
+.cal-interview{color:#b1d5ff;background:#1a365d;border-color:#395d88}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+.cal-weekday{color:#aebbd0;font-size:11px;text-align:center;font-weight:700;padding:5px 2px}
+.cal-day{min-height:100px;min-width:0;padding:5px;border:1px solid #344354;border-radius:8px;background:#151e2a;display:flex;flex-direction:column;gap:4px}
+.cal-day.outside{background:#151b24;border-color:#293544;opacity:.74}
+.cal-day.today{border-color:#709fdf}
+.cal-day.selected{background:#24344b;border-color:#90b8f7;box-shadow:inset 0 0 0 1px #90b8f7}
+.cal-date-btn{border:0;background:transparent;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;padding:4px 3px;text-align:left;font-size:12px;font-weight:750;border-radius:4px;min-height:26px}
+.cal-date-btn:hover{background:#30455e}
+.cal-today-label{font-size:9px;color:#b1d5ff}
+.cal-event{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-width:0 0 0 3px;border-style:solid;border-radius:4px;padding:4px 5px;font-size:11px;text-decoration:none;font-weight:650;line-height:1.4}
+.cal-event:hover{text-decoration:underline;filter:brightness(1.15)}
+.cal-more{border:0;background:transparent;color:#c6d7f0;text-align:left;font-size:11px;padding:3px;font-weight:650}
+.calendar-agenda{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:13px;background:#192432}
+.calendar-agenda .row{margin-bottom:6px}
+.calendar-note{margin:11px 0 0}
+@media(max-width:950px){.cal-day{min-height:83px;padding:3px}.cal-event{font-size:10px;padding:3px}.cal-today-label{display:none}}
+@media(max-width:680px){.calendar-heading{flex-wrap:wrap}.calendar-month-row{align-items:flex-start;flex-wrap:wrap}.calendar-grid{gap:3px}.cal-day{min-height:72px;padding:2px;border-radius:5px}.cal-event{font-size:0;height:9px;display:block;padding:0}.cal-more{font-size:9px;padding:1px}.cal-date-btn{font-size:11px;padding:3px 1px;min-height:22px}.cal-weekday{font-size:10px}.attention-row,.agenda-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}.attention-row .agenda-desc,.agenda-row .agenda-desc{grid-column:1/-1;grid-row:2}.attention-row .pill,.agenda-row .pill{grid-column:2;grid-row:1}}
+
+.register-row-actions{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.register-row-actions button{padding:6px 9px;min-height:30px;font-size:11px}
+.register-row-actions .row-edit{background:#183962;color:#b9d7ff;border-color:#3d6190}
+.register-row-actions .row-close{background:#333443;color:#d0d6e2;border-color:#576173}
+.register-row-actions .row-delete{background:#49252e;color:#ffadb5;border-color:#7d424d}
+.register-row-actions .row-delete:hover{background:#62333e}
+.register-actions-head{min-width:177px}
+
+/* A light, responsive login screen shaped after the supplied reference. */
+[hidden]{display:none!important}
+body.tracker-locked{background:#fefdfb;color:#181b19;overflow-y:auto}
+body.tracker-locked .shell{display:none!important}
+.lock-page{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:28px 22px;background:#fefdfb;overflow:auto;color:#181b19;color-scheme:light}
+.lock-card{width:min(100%,460px);padding:38px 20px 26px;text-align:center}
+.lock-card h1{font:700 clamp(25px,5.5vw,36px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0 0 clamp(54px,13vh,104px);color:#181b19}
+.lock-card form{margin:0}
+.lock-card input{display:block;width:100%;height:62px;background:#fbfaf6;border:1.5px solid #d9d8cb;border-radius:12px;padding:12px 20px;color:#181b19;font-size:22px;text-align:center;letter-spacing:.12em;box-shadow:0 1px 4px #403a1a0b;-webkit-text-security:disc}
+.lock-card input::placeholder{font-size:16px;letter-spacing:.13em;color:#828278}
+.lock-card input:focus{outline:2px solid #a7b3a8;outline-offset:3px;border-color:#8e9e90}
+.lock-card input[aria-invalid=true]{border-color:#9f2638}
+.lock-card input::-ms-reveal,.lock-card input::-ms-clear{display:none}
+.lock-card button{width:100%;min-height:52px;background:#26352e;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;letter-spacing:.025em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.lock-card button:hover:not(:disabled){background:#384b40}
+.lock-card button:focus-visible{outline:2px solid #4c6c56;outline-offset:4px}
+.lock-card button:disabled{opacity:.7;cursor:wait}
+.lock-feedback{min-height:24px;font-size:13px;line-height:1.4;margin:12px 0 13px;color:#77786f}
+.lock-feedback.lock-error{color:#9f2638}
+.lock-spinner{height:15px;width:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:lock-spin .7s linear infinite}
+@keyframes lock-spin{to{transform:rotate(360deg)}}
+.lock-app-name{font-size:12px;letter-spacing:.035em;color:#85857a;margin:26px 0 0}
+.lock-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){.lock-page{padding:24px 16px}.lock-card{padding:25px 8px}.lock-card h1{margin-bottom:65px}.lock-card input{height:58px}}
+@media(prefers-reduced-motion:reduce){.lock-spinner{animation:none}}
+
+.alarm-card h2{margin-bottom:0}.alarm-card p{margin:8px 0}.alarm-card .actions{flex-wrap:wrap}
+.alarm-notice-panel{margin-top:12px;border:1px solid #aa7334;background:#38291d;color:var(--ink);border-radius:10px;padding:12px}
+.alarm-notice-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #6d5033}
+.alarm-notice-row .actions{flex:0 0 auto}
+.alarm-global{position:sticky;top:0;z-index:9;border:1px solid #aa7334;background:#38291d;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;margin-bottom:12px;box-shadow:0 4px 12px #0003}
+@media(max-width:680px){.alarm-notice-row{flex-wrap:wrap}.alarm-notice-row .actions{flex:1}.alarm-global{position:sticky;top:0}}
+</style></head><body class="tracker-locked">
+<main class="lock-page" id="lockPage"><section class="lock-card" aria-labelledby="lockTitle">
+<h1 id="lockTitle">Enter Your Access Code</h1>
+<form id="lockForm" novalidate>
+<label class="lock-sr" for="accessCode">Access code</label>
+<input id="accessCode" name="access_code" type="password" placeholder="Access code" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="lockFeedback">
+<p class="lock-feedback" id="lockFeedback" role="status" aria-live="polite"></p>
+<button type="submit" id="lockSubmit"><span id="lockSpinner" class="lock-spinner" hidden aria-hidden="true"></span><span id="lockButtonText">Unlock tracker</span></button>
+</form>
+<p class="lock-app-name">Job Application Tracker</p>
+</section></main>
+<div class="shell" id="trackerShell" hidden>
+<header class="top"><div class="brand"><div class="logo">JA</div><div><div class="eyebrow">REMOTE BOOKKEEPING · QUICKBOOKS ONLINE</div><h1>Job Application Tracker</h1><div class="muted">William Fernan · Career operations</div></div></div><div class="actions"><span class="save-indicator" id="saveIndicator">Loading data…</span><button class="primary" id="addTop">+ Add application</button><button id="localLockBtn">Lock tracker</button></div></header>
+<div class="workspace">
+<aside class="sidebar"><nav class="navlist" aria-label="Tracker sections">
+<button class="tab active" data-tab="dashboard">Dashboard</button>
+<button class="tab" data-tab="applications">Applications</button>
+<button class="tab" data-tab="record" id="newRecordTab">＋ Add New Application Record</button>
+<button class="tab" data-tab="tasks">Daily & weekly plan</button>
+<button class="tab" data-tab="strategy">Strategy & rules</button>
+<button class="tab" data-tab="interview">Interview prep</button>
+<button class="tab" data-tab="backup">Data & backup</button></nav>
+<div class="sidehead"><span>Saved Application Records</span><span class="count" id="sideCount">0</span></div>
+<input id="savedSearch" class="savedsearch" type="search" placeholder="Find company or role…" aria-label="Search saved records"><div class="savedlist" id="savedList"></div></aside>
+<main class="main" id="mainScroll" tabindex="-1">
+<div id="alarmGlobalBanner" class="alarm-global hidden" role="alert"><div><strong id="alarmGlobalTitle">Interview reminder</strong><div id="alarmGlobalText" class="muted compact"></div></div><button type="button" class="small" id="alarmShowDashboard">View alarms</button></div>
+<section class="view active" id="dashboard">
+<div class="grid stats">
+<div class="card"><div class="stat-label">Total records</div><div class="stat-value" id="sTotal">0</div><div class="stat-note">All saved opportunities</div></div>
+<div class="card"><div class="stat-label">Applied this week</div><div class="stat-value" id="sWeek">0 / 15</div><div class="stat-note">Submitted, not drafts</div></div>
+<div class="card"><div class="stat-label">Interviews</div><div class="stat-value" id="sInterviews">0</div><div class="stat-note">Applications with interviews</div></div>
+<div class="card"><div class="stat-label">Follow-ups due</div><div class="stat-value" id="sDue">0</div><div class="stat-note">Scheduled follow-ups today or overdue</div></div>
+<div class="card"><div class="stat-label">Reply rate</div><div class="stat-value" id="sResponse">—</div><div class="stat-note">Positive replies ÷ sent</div></div>
+</div>
+<section class="card attention-panel sectiongap" id="overduePanel" aria-labelledby="overdueTitle">
+<div class="row attention-head"><div><h2 id="overdueTitle">Overdue follow-up alert</h2><p id="overdueSummary" class="muted" aria-live="polite">No overdue follow-ups.</p></div><span id="overdueBadge" class="pill green">0 overdue</span></div>
+<div id="overdueRows" class="attention-list"></div>
+<details id="otherOverdueFold" class="fold hidden"><summary id="otherOverdueTitle">Other overdue next actions</summary><div class="foldbody attention-list" id="otherOverdueRows"></div></details>
+</section>
+<section class="card sectiongap alarm-card" aria-labelledby="alarmTitle">
+<div class="row"><h2 id="alarmTitle">Interview alarms</h2><span class="pill blue" id="alarmNoticeCount">No active alarm</span></div>
+<p id="alarmNext" class="muted"></p><p id="alarmScheduleWarning" class="muted compact"></p>
+<div class="actions"><button type="button" id="testInterviewChime" class="primary small">Test chime &amp; enable sound</button><button type="button" id="enableDesktopInterview" class="small">Enable desktop notifications</button></div>
+<p id="alarmSoundState" class="muted compact">Sound requires a click each time the tracker is opened.</p><p id="alarmDesktopState" class="muted compact"></p>
+<div id="alarmNoticePanel" class="alarm-notice-panel hidden" role="status" aria-live="polite"><strong>Interview reminder</strong><div id="alarmNoticeRows"></div></div>
+<p class="muted compact">Keep this tracker unlocked and open, with the computer awake, for alarms to work. Interview times use the saved time zone; if blank, the device time zone is used.</p>
+</section>
+<section class="card sectiongap calendar-card" aria-labelledby="calendarTitle">
+<div class="row calendar-heading"><div><h2 id="calendarTitle">Application calendar</h2><p class="muted">Scheduled next actions and interviews. Select a date to see all its entries.</p></div><div class="calendar-controls"><button type="button" id="calendarPrev" class="small" aria-label="Previous month">‹</button><button type="button" id="calendarToday" class="small">Today</button><button type="button" id="calendarNext" class="small" aria-label="Next month">›</button></div></div>
+<div class="row calendar-month-row"><h3 id="calendarMonth" aria-live="polite"></h3><span id="calendarMonthSummary" class="muted compact"></span></div>
+<div class="calendar-legend"><span class="cal-key cal-overdue">Overdue action</span><span class="cal-key cal-followup">Follow-up</span><span class="cal-key cal-action">Other next action</span><span class="cal-key cal-interview">Interview</span></div>
+<div id="calendarGrid" class="calendar-grid" aria-label="Monthly application calendar"></div>
+<div class="calendar-agenda"><div class="row"><h3 id="calendarDayHeading">Selected date</h3><span class="pill gray" id="calendarDayCount">0 entries</span></div><div id="calendarDayRows" class="calendar-day-list"></div></div>
+<p class="muted compact calendar-note">Calendar interview dates are shown as entered. Reminders convert the saved time and zone to device time. Closed, rejected and withdrawn records are excluded from active scheduling.</p>
+</section>
+<div class="grid two sectiongap">
+<div class="card"><div class="row"><h2>Weekly scorecard</h2><span class="pill blue" id="weekLabel"></span></div>
+<div class="listline"><div class="row"><span>Applications submitted</span><strong id="pApps">0 / 15</strong></div><div class="progress"><span id="barApps"></span></div></div>
+<div class="listline"><div class="row"><span>Networking touches</span><strong id="pNetwork">0 / 5</strong></div><div class="progress"><span id="barNetwork"></span></div></div>
+<div class="listline"><div class="row"><span>LinkedIn improvements</span><strong id="pLinkedin">0 / 2</strong></div><div class="progress"><span id="barLinkedin"></span></div></div>
+<div class="listline"><div class="row"><span>Interview practice sessions</span><strong id="pPractice">0 / 3</strong></div><div class="progress"><span id="barPractice"></span></div></div>
+<div class="actions sectiongap"><button class="small" id="logNetwork">+ Networking</button><button class="small" id="logLinkedin">+ LinkedIn update</button><button class="small" id="logPractice">+ Practice</button><button class="small" id="resetMetrics">Reset week counts</button></div></div>
+<div class="card"><h2>Pipeline overview</h2><div id="pipeline"></div></div></div>
+<div class="card sectiongap"><div class="row"><h2>Recent applications</h2><button class="small" data-goto="applications">View all records</button></div><div class="tablewrap"><table class="recenttable"><thead><tr><th>Company / role</th><th>Source</th><th>Applied date</th><th>CV version</th><th>Status</th><th>Job link</th></tr></thead><tbody id="recentRows"></tbody></table><div id="recentEmpty" class="empty">Add an application to get started.</div></div></div>
+<div class="card sectiongap"><h2>Which CV version gets replies</h2><div class="tablewrap"><table class="compacttable metrics-table"><thead><tr><th>CV version</th><th>Sent</th><th>Replies</th><th>Reply rate</th><th>Interviews</th><th>Verdict</th></tr></thead><tbody id="cvRows"></tbody></table><div id="cvEmpty" class="empty">No submitted applications yet.</div></div><p class="muted compact">A reply is any human answer that moves you forward: replied, screening, interview, test task, or offer. Judge a version only after 25 sends.</p></div>
+<div class="card sectiongap"><h2>Which source works</h2><div class="tablewrap"><table class="compacttable metrics-table"><thead><tr><th>Source</th><th>Sent</th><th>Replies</th><th>Reply rate</th><th>Interviews</th><th>Verdict</th></tr></thead><tbody id="sourceRows"></tbody></table><div id="sourceEmpty" class="empty">No submitted applications yet.</div></div><p class="muted compact">Judge each source after 20 sends. Compare similar roles and allow time for replies.</p></div>
+<div class="grid two sectiongap"><div class="card"><h2>Next actions</h2><div id="nextActions"></div></div><div class="card"><h2>Today's operating checklist</h2><div id="todayTasks"></div></div></div>
+</section>
+<section class="view" id="applications"><div class="row"><div><h2>Application register</h2><p class="muted">Search, edit, close or delete saved applications. Closing retains the record; deleting removes it.</p></div><button class="primary" id="addApp">+ New application</button></div>
+<div class="toolbar"><input id="search" placeholder="Search company, role, contact…" aria-label="Search applications"><select id="statusFilter" aria-label="Filter by status"></select><select id="sourceFilter" aria-label="Filter by source"></select><button id="clearFilters">Clear filters</button></div>
+<div class="tablewrap"><table><thead><tr><th>Company / role</th><th>Source</th><th>Hourly USD</th><th>Retainer</th><th>Applied date</th><th>CV version</th><th>Contact</th><th>Status</th><th>Next action</th><th>Action date</th><th>Job link</th><th class="register-actions-head">Actions</th></tr></thead><tbody id="appRows"></tbody></table><div class="empty" id="noApps">No matching applications.</div></div><p class="muted compact" id="recordCount"></p></section>
+<section class="view" id="record">
+<div class="record-head"><div><div class="eyebrow" id="recordEyebrow">APPLICATION RECORD</div><h2 id="recordTitle">Add New Application Record</h2><div class="muted compact" id="recordSubtitle">Save or edit all details for one opportunity.</div></div><div class="actions"><a id="openJob" class="button hidden" target="_blank" rel="noopener noreferrer">Open Job ↗</a><button type="submit" form="appForm" class="primary" id="saveTop">Save application</button></div></div>
+<form id="appForm" class="recordform">
+<input type="hidden" id="appId"><input type="hidden" id="stageSince">
+<div class="card">
+<details class="fold" id="extractFold" open><summary>Text extraction · Paste the job post text</summary><div class="foldbody"><p class="muted">Paste the job post text (select all on the job page, copy, paste here). The box grows to show every line.</p><textarea id="extractText" placeholder="Paste the job description here…" aria-label="Paste the job post text"></textarea><div class="actions"><button type="button" id="extractBtn" class="primary">Extract details</button><span class="muted compact">Fills the fields below. Check them before saving.</span></div><p id="extractResult" class="muted compact" aria-live="polite"></p></div></details>
+<div class="notice warning hidden" id="duplicateWarning" role="alert"></div>
+<div class="formgrid">
+<div class="field"><label for="company">Company *</label><input id="company" required placeholder="Company name"></div>
+<div class="field"><label for="role">Role *</label><input id="role" required placeholder="QuickBooks Bookkeeper"></div>
+<div class="field"><label for="source">Source / platform</label><input id="source" list="sourceList" placeholder="OnlineJobs.ph, LinkedIn…"><datalist id="sourceList"><option>OnlineJobs.ph</option><option>LinkedIn</option><option>Upwork</option><option>Indeed</option><option>Company site</option><option>Referral</option><option>FlexJobs</option><option>Remote.co</option></datalist></div>
+<div class="field"><label for="hourly">Hourly rate (USD)</label><input id="hourly" placeholder="e.g. 8 or 8–12"></div>
+<div class="field"><label for="retainer">Retainer rate (USD)</label><input id="retainer" placeholder="e.g. $500/month"></div>
+<div class="field"><label for="date">Date of application (when sent)</label><input id="date" type="date"></div>
+<div class="field"><label for="resume">CV / resume version</label><input id="resume" list="cvList" placeholder="A · QBO bookkeeper"><datalist id="cvList"></datalist></div>
+<div class="field"><label for="contact">Contact person / email</label><input id="contact" placeholder="Name, email or LinkedIn"></div>
+<div class="field"><label for="status">Status</label><select id="status" class="status-select"></select></div>
+<div class="field span3"><label for="jobUrl">Job posting URL</label><input id="jobUrl" type="url" placeholder="https://..."></div>
+<div class="schedule-controls">
+<div class="field wide"><label for="followupMode">Next action scheduling</label><select id="followupMode"><option value="auto">Automatic · 30-day plan</option><option value="manual">Manual · custom action and date</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="next">Next action</label><input id="next" placeholder="Send follow-up, prepare for interview…"></div>
+<div class="field"><label for="nextDate">Next action date</label><input id="nextDate" type="date"></div>
+<div class="field"><label for="firstFollowupDate">First follow-up sent on</label><input id="firstFollowupDate" type="date"></div>
+<div class="field"><label for="finalFollowupDate">Final follow-up sent on</label><input id="finalFollowupDate" type="date"></div>
+<p id="scheduleInfo" class="wide" aria-live="polite"></p>
+<div class="actions wide"><button type="button" id="logFollowup">Mark next follow-up sent today</button><button type="button" id="showFollowupTemplates">Follow-up templates ↓</button><span class="muted compact">Log messages only after you have actually sent them. Save application to retain changes.</span></div>
+</div>
+<div class="schedule-controls interview-schedule">
+<div class="wide"><strong>Interview schedule</strong><p class="muted compact">Enter the confirmed interview date separately from the next action. Optional time and time-zone details are displayed as entered; clear the date if the interview is cancelled.</p></div>
+<div class="field"><label for="interviewDate">Interview date</label><input id="interviewDate" type="date"></div>
+<div class="field"><label for="interviewTime">Interview time (optional)</label><input id="interviewTime" type="time"></div>
+<div class="field"><label for="interviewTimeZone">Time zone (optional)</label><input id="interviewTimeZone" placeholder="e.g. PHT, ET, PT" list="interviewZones"><datalist id="interviewZones"><option value="PHT"><option value="ET"><option value="CT"><option value="MT"><option value="PT"><option value="UTC"></datalist></div>
+<div class="field wide"><label for="interviewAlarm">Interview reminder</label><select id="interviewAlarm"><option value="off">Off</option><option value="0">At interview time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15" selected>15 minutes before (default)</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></div>
+<p id="interviewAlarmPreview" class="wide muted compact" aria-live="polite"></p>
+<div class="actions wide"><button type="button" id="clearInterview" class="small">Clear interview schedule</button><span class="muted compact">Enter an exact time and zone for the alarm. PHT/ET/PT and UTC offsets are supported.</span></div>
+</div>
+<div class="span3 outcome-box"><strong>Outcome history</strong><label><input id="sent" type="checkbox"> Application submitted</label><label><input id="replied" type="checkbox"> Positive human reply received</label><label><input id="interviewed" type="checkbox"> Interview reached</label><span class="muted compact">These remain recorded when you later close or reject an application. Correct them if needed.</span></div>
+</div>
+<details class="fold" id="recordTemplates"><summary>Follow-up templates</summary><div class="foldbody"><p class="muted">Ready-to-copy messages using this application’s company and role. Review and personalize before sending.</p><div class="followup-grid" id="recordTemplateList"></div><p id="recordCopyFeedback" class="muted compact" aria-live="polite"></p></div></details>
+<details class="fold" id="interviewNotesFold"><summary>Interview notes</summary><div class="foldbody"><textarea id="interviewNotes" placeholder="Interviewer, meeting link, agenda, questions asked, answers, impressions, follow-up commitments…" aria-label="Interview notes"></textarea></div></details>
+<details class="fold"><summary>Notes</summary><div class="foldbody"><textarea id="notes" placeholder="Follow-up history, requirements, pay details, interview notes…" aria-label="Notes"></textarea></div></details>
+<details class="fold"><summary>Full job advertisement</summary><div class="foldbody"><textarea id="jobText" placeholder="Full original job advertisement…" aria-label="Full job advertisement"></textarea><p class="muted compact">Text extraction copies the pasted advertisement here. You can edit it independently.</p></div></details>
+<details class="fold"><summary>CV / Resume used</summary><div class="foldbody"><textarea id="cvText" placeholder="Paste the complete CV or resume submitted for this application…" aria-label="CV / Resume used"></textarea></div></details>
+<details class="fold"><summary>Cover Letter used</summary><div class="foldbody"><textarea id="coverText" placeholder="Paste the complete cover letter or application message…" aria-label="Cover Letter used"></textarea></div></details>
+<div class="foot-actions"><button type="button" id="deleteApp" class="danger hidden">Delete record</button><div class="actions"><button type="button" id="cancelRecord">Cancel</button><button class="primary" type="submit">Save application</button></div></div><p class="muted compact" id="recordFeedback" aria-live="polite"></p>
+</div></form></section>
+<section class="view" id="tasks">
+ <div class="grid two">
+  <div class="card"><div class="row"><h2>Daily operating rhythm</h2><span class="pill blue">US-time-zone flexible</span></div><p class="muted">Use focused blocks rather than chasing volume. Shift the clock times to match employer/client availability and your energy.</p><div id="dailyPlan"></div></div>
+  <div class="card"><h2>Weekly targets</h2><div id="weeklyTargets"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row"><h2>This week's task checklist</h2><button class="small" id="resetTasks">Reset weekly checklist</button></div><div class="week" id="weeklyChecklist"></div></div>
+ <div class="card" style="margin-top:14px"><h2>Suggested job discovery platforms</h2><div class="grid three" id="platforms"></div><div class="notice" style="margin-top:12px">Never pay an employer to obtain a job. Verify the company, contract, payment terms and interviewer's identity. Avoid sending banking credentials or sensitive identity documents during early screening.</div></div>
+</section>
+
+<section class="view" id="strategy">
+ <div class="grid two">
+  <div class="card"><h2>Application quality rules</h2><ol><li>Prioritize roles explicitly mentioning QuickBooks Online, bookkeeping, bank reconciliation, AP/AR, invoicing or transaction categorization.</li><li>Apply when you meet the core requirements; do not self-reject for one preferred tool or a nonessential qualification.</li><li>Tailor the summary, skills and top experience bullets to the job description. Keep every claim accurate.</li><li>Save a distinct resume version label for every application (for example, QBO-Bookkeeper-v1 or Bookkeeping-VA-v2).</li><li>Log the application on the same day, including source, pay, contact, status and next action.</li></ol></div>
+  <div class="card"><h2>30-day follow-up plan</h2>
+<div class="listline"><strong>Day 0 · Applied</strong><div class="muted">Set status to Applied and record the actual application date. Automatic scheduling creates the first action.</div></div>
+<div class="listline"><strong>5th business day · First check-in</strong><div class="muted">Send a brief, polite check-in only if a contact channel exists and the employer permits follow-ups. Mark it sent in the application record.</div></div>
+<div class="listline"><strong>Day 14 · Final check-in</strong><div class="muted">Send one final message if there is still no positive reply, at least five business days after the first actual check-in. If the date would fall at or after day 30, skip the final message.</div></div>
+<div class="listline"><strong>Day 30 · Review and close</strong><div class="muted">If no reply and no outstanding employer timeline, change the status to Closed / No Response. The tracker reminds you; it does not close records or send messages on your behalf.</div></div>
+<div class="listline"><strong>Employer timeline or reply</strong><div class="muted">Use Manual scheduling for a stated hiring date, agreed callback or specific interview. A positive reply stops the no-response cadence; rejection, withdrawal and closure stop automatic reminders.</div></div>
+<p class="muted compact">Business days exclude Saturday and Sunday (not public holidays). Day 14 and day 30 are calendar-day milestones. Late check-ins are not recorded as sent until you confirm them.</p></div>
+  <div class="card"><h2>Daily targets</h2><ul><li>Review 8–12 relevant listings; shortlist 3–5.</li><li>Submit 2–3 well-matched applications (aim for 3 on a full search day).</li><li>Send 1 networking message or meaningful connection request.</li><li>Complete 1 follow-up block and update the tracker.</li><li>Spend 20–30 minutes on QBO or interview practice on learning days.</li></ul><p class="muted">A sustainable baseline is 2 quality applications per day, 5 days per week. Stretch to 3 when suitable jobs are available.</p></div>
+  <div class="card"><h2>Weekly measurement rules</h2><ul><li>Count submitted applications, not saved jobs or drafts.</li><li>Count unique, personalized networking touches; do not count mass invitations.</li><li>Count only a human answer that moves you forward: a reply, screening, interview, test task or offer. Automated acknowledgments and rejection-only responses do not count.</li><li>Track screens, interviews, assessments, offers and rejections separately.</li><li>Review source, role type, pay range and resume version every Friday.</li><li>Compare versions only after a reasonable sample; aim for at least 25 submitted applications per CV version and 20 per source in similar role types.</li></ul></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>Networking and LinkedIn routine</h2><p><strong>Networking:</strong> Connect with bookkeeping firm owners, accounting practice managers, QBO ProAdvisors, virtual assistant agencies and small-business operators. Personalize each note around a shared professional interest; ask for advice or insight rather than immediately asking for a job.</p><p><strong>LinkedIn headline:</strong> Bookkeeping Virtual Assistant | QuickBooks Online | Bank Reconciliation | Invoicing | AP/AR | Accounting Support</p><p><strong>About section:</strong> Lead with the Diploma in Accounting Technology, your 20-hour QBO Masterclass, accounting operations experience and customer support background. Be transparent that your QBO experience includes formal training and practice; do not imply years of paid QBO bookkeeping if that is not accurate.</p><p><strong>Weekly profile improvements:</strong> Update headline/about/skills one week; add portfolio examples, training and a clear services section the next. Use sanitized sample work only—never disclose client financial information.</p></div>
+<div class="card sectiongap" id="followupTemplates"><h2>Follow-up templates</h2><p class="muted">Copy a template, personalize the bracketed fields, and check the employer’s contact instructions before sending. No messages are sent automatically.</p><div class="followup-grid" id="strategyTemplateList"></div><p id="strategyCopyFeedback" class="muted compact" aria-live="polite"></p></div>
+</section>
+
+<section class="view" id="interview"><h2>Interview prep</h2><div class="notice">Use these as practice templates, not memorized claims. Adapt them to your real experiences and never claim a job history, interview, or personal circumstance that is not true.</div> <div class="card" style="margin-top:14px"><h2>Interview preparation checklist</h2><ul><li>Prepare a 60-second introduction connecting accounting education, accounting operations, QBO training and client service.</li><li>Practice explaining bank feeds, transaction categorization, reconciliation, invoices, bills, expenses and financial reports.</li><li>Prepare examples of accuracy, discrepancy resolution, confidentiality, deadlines and handling multiple requests.</li><li>Be ready to describe your QBO training honestly and explain how you verify unfamiliar transactions.</li><li>Ask about chart of accounts, monthly transaction volume, software stack, review process, time-zone overlap, scope and payment terms.</li></ul></div>
+<div class="row sectiongap"><h2>Bookkeeping &amp; QuickBooks Online</h2><span class="pill blue">10 questions</span></div><details class="fold qa"><summary>1. Tell me about yourself.</summary><div class="foldbody"><strong>Practice answer</strong><p>I have a Diploma in Accounting Technology and experience in accounting-related work, including billing, collections, purchasing, and plant inventory control. I completed the Sync2VA QuickBooks Online Masterclass in 2024 and practiced key bookkeeping workflows. I’m now focused on supporting businesses with accurate records, reconciliations, and dependable bookkeeping assistance.</p></div></details><details class="fold qa"><summary>2. What QuickBooks Online experience do you have?</summary><div class="foldbody"><strong>Practice answer</strong><p>I completed an intensive 20-hour, two-week QuickBooks Online Masterclass through Sync2VA in 2024 and completed the assigned activities on time. My training covered transaction categorization, bank feeds, matching, reconciliation, reports, journal entries, and related workflows. I’m continuing to build practical experience and would be transparent about my professional QBO exposure.</p></div></details><details class="fold qa"><summary>3. How do you handle a bank reconciliation discrepancy?</summary><div class="foldbody"><strong>Practice answer</strong><p>I would check the statement period and opening balance, compare the statement line by line with the QBO register, and look for missing, duplicated, misdated, or incorrectly entered transactions. I would investigate each difference, correct only supported errors, and confirm the ending difference is zero before completing the reconciliation.</p></div></details><details class="fold qa"><summary>4. How do you prioritize multiple tasks?</summary><div class="foldbody"><strong>Practice answer</strong><p>I organize work by deadline, business impact, and dependencies. I keep a task list, confirm priorities when deadlines conflict, and communicate early if something may be delayed. I also review completed work to reduce avoidable errors.</p></div></details><details class="fold qa"><summary>5. What is your strength as a remote VA?</summary><div class="foldbody"><strong>Practice answer</strong><p>I’m detail-oriented and dependable, with experience handling billing, collections, purchasing, inventory information, and customer concerns. I value clear communication, organized records, and following through on tasks.</p></div></details><details class="fold qa"><summary>6. How do you protect confidential financial information?</summary><div class="foldbody"><strong>Practice answer</strong><p>I follow the client’s access and security procedures, use only authorized accounts and tools, avoid sharing financial information through unapproved channels, and keep records organized. I would ask for clarification rather than make assumptions about permissions.</p></div></details><details class="fold qa"><summary>7. What reports can you work with?</summary><div class="foldbody"><strong>Practice answer</strong><p>Through my QBO training I practiced working with standard financial reports, including profit and loss, balance sheet, and cash-related reporting. I would confirm the reporting period and account setup, review unusual balances, and communicate questions before presenting results.</p></div></details><details class="fold qa"><summary>8. What would you do if you made an error?</summary><div class="foldbody"><strong>Practice answer</strong><p>I would flag it promptly, trace the source, review the effect on related records or reports, and correct it using the client’s process with a clear audit trail. I would also identify how to prevent the same issue from happening again.</p></div></details><details class="fold qa"><summary>9. Why should we hire you?</summary><div class="foldbody"><strong>Practice answer</strong><p>I bring an accounting-related education, practical experience across billing, collections, purchasing, and inventory control, and focused QBO training. I’m organized, careful with details, willing to learn the client’s procedures, and committed to accurate and timely support.</p></div></details><details class="fold qa"><summary>10. How do you work with a client in another time zone?</summary><div class="foldbody"><strong>Practice answer</strong><p>I confirm the required overlap, deadlines, preferred communication channel, and response expectations. I plan work around agreed priorities and provide concise updates so the client knows what is completed and what needs attention.</p></div></details><div class="row sectiongap"><h2>Behavioral &amp; general interview questions</h2><span class="pill blue">25 questions</span></div><details class="fold qa"><summary>11. Do you prefer working alone or in a team?</summary><div class="foldbody"><strong>Best answer</strong><p>I’m comfortable with both—I enjoy collaborating to brainstorm ideas, and I’m also self-motivated when working independently.</p></div></details><details class="fold qa"><summary>12. How do you deal with a difficult boss or client?</summary><div class="foldbody"><strong>Best answer</strong><p>I stay calm and professional, listen to understand their perspective, and focus on clear communication to find a constructive solution.</p></div></details><details class="fold qa"><summary>13. What are your hobbies outside of work?</summary><div class="foldbody"><strong>Best answer</strong><p>Share a genuine interest that shows positive traits—like reading, fitness, or volunteering—to highlight balance and curiosity.</p></div></details><details class="fold qa"><summary>14. How do you keep your skills updated?</summary><div class="foldbody"><strong>Best answer</strong><p>I regularly take online courses, follow industry leaders, read relevant articles, and apply new concepts in my daily work.</p></div></details><details class="fold qa"><summary>15. What is your expected salary?</summary><div class="foldbody"><strong>Best answer</strong><p>I’m looking for a fair package aligned with market standards for this role and my skills, and I’m open to discussing overall benefits.</p></div></details><details class="fold qa"><summary>16. Are you interviewing at other companies?</summary><div class="foldbody"><strong>Best answer</strong><p>Yes, I’m exploring a few opportunities that match my career goals, though I’m particularly excited about this role and team.</p></div></details><details class="fold qa"><summary>17. Why should we hire you over other candidates?</summary><div class="foldbody"><strong>Powerful answer</strong><p>Because I don’t just bring skills—I bring results. I learn quickly, take ownership, and consistently deliver value wherever I work.</p></div></details><details class="fold qa"><summary>18. Tell me about a time you failed.</summary><div class="foldbody"><strong>Powerful answer</strong><p>I made a mistake early in my career, took responsibility for it, learned from it, and used that lesson to improve my performance permanently.</p></div></details><details class="fold qa"><summary>19. What’s your biggest weakness?</summary><div class="foldbody"><strong>Powerful answer</strong><p>I used to struggle with delegating because I wanted everything done perfectly. I’ve since learned that empowering others creates better results.</p></div></details><details class="fold qa"><summary>20. Why did you leave your last job?</summary><div class="foldbody"><strong>Powerful answer</strong><p>I appreciated the experience and everything I learned there, but I’m now looking for greater growth, challenges, and opportunities to contribute at a higher level.</p></div></details><details class="fold qa"><summary>21. Why should we hire you?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I understand what this role needs, and I have the skills to contribute. I also take ownership and follow through.</p></div></details><details class="fold qa"><summary>22. What’s your biggest weakness?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I sometimes spend too long checking details. I now set time limits so I deliver accurate work on schedule.</p></div></details><details class="fold qa"><summary>23. Why are you leaving your current job?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I’m ready for broader responsibilities and a role where I can develop further.</p></div></details><details class="fold qa"><summary>24. Why is there a gap in your resumé?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I took time away for personal responsibilities. I’m now ready to return and commit to a new role.</p></div></details><details class="fold qa"><summary>25. Why were you in your last role for such a short time?</summary><div class="foldbody"><strong>Suggested answer</strong><p>The responsibilities differed from what we initially discussed. That experience taught me to clarify expectations before joining.</p></div></details><details class="fold qa"><summary>26. Have you ever been fired?</summary><div class="foldbody"><strong>Suggested answer</strong><p>Yes. I didn’t meet expectations in that role. I took the feedback seriously and have worked on the areas that needed improvement.</p></div></details><details class="fold qa"><summary>27. Why haven’t you been promoted?</summary><div class="foldbody"><strong>Suggested answer</strong><p>My title stayed the same, but my responsibilities grew. I’m now looking for a role that reflects that experience.</p></div></details><details class="fold qa"><summary>28. You don’t have all the experience we need. Why apply?</summary><div class="foldbody"><strong>Suggested answer</strong><p>My experience covers several core requirements. I can contribute in those areas while building the remaining skills.</p></div></details><details class="fold qa"><summary>29. Aren’t you overqualified for this role?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I’ve considered the scope carefully. The work interests me, and I’m comfortable with the responsibilities.</p></div></details><details class="fold qa"><summary>30. What did you dislike about your last manager?</summary><div class="foldbody"><strong>Suggested answer</strong><p>Last-minute changes were challenging. I learned to confirm priorities early and explain how changes create deadlines.</p></div></details><details class="fold qa"><summary>31. What salary are you expecting?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I’m looking for pay that reflects the role and my experience. What range have you budgeted?</p></div></details><details class="fold qa"><summary>32. Are you interviewing elsewhere?</summary><div class="foldbody"><strong>Suggested answer</strong><p>Yes, I’m exploring a few relevant roles. I’m considering each carefully based on the work and expectations.</p></div></details><details class="fold qa"><summary>33. Would you accept a lower salary?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I’m open to discussing the full package, though the salary needs to reflect the responsibilities.</p></div></details><details class="fold qa"><summary>34. What would you do if you disagreed with your manager?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I’d explain my concern privately, support it with facts, and suggest an alternative.</p></div></details><details class="fold qa"><summary>35. Why should we choose you over another candidate?</summary><div class="foldbody"><strong>Suggested answer</strong><p>I can’t assess the other candidates. What I can offer is relevant experience, reliable work, and clear accountability.</p></div></details></section>
+<section class="view" id="backup"><h2>Data & backup</h2><div class="notice">The access-code edition encrypts autosaved records locally in this browser. Export regular backups, which are plain JSON or CSV, and store them privately. Clearing browser data, moving the HTML file, losing the code or switching browsers can make records unavailable. Restore a backup from your older tracker to migrate. The local lock is not server authentication.</div><div class="data-grid sectiongap">
+<div class="card"><h2>Backup and Restore JSON file</h2><p>Complete backup: applications, all text sections, status history, weekly counts and checklist progress. Recommended for ongoing use.</p><div class="actions"><button class="primary" id="exportJson">Backup JSON</button><button id="importJsonBtn">Restore JSON</button><input id="importJson" type="file" accept=".json,application/json" hidden></div></div>
+<div class="card"><h2>Backup and Restore CSV file</h2><p>Spreadsheet-compatible backup with all application fields and text. Tracker-generated CSV also includes task and weekly-count metadata. Older application-only CSVs are supported.</p><div class="actions"><button class="primary" id="exportCsv">Backup CSV</button><button id="importCsvBtn">Restore CSV</button><input id="importCsv" type="file" accept=".csv,text/csv" hidden></div></div>
+</div><div class="card sectiongap"><h2>Backup routine</h2><ul><li>Export JSON every Friday and after major updates.</li><li>Keep at least two copies, in secure storage.</li><li>Before restoring, back up the current tracker. Restore replaces the application register; a full backup also restores task history.</li></ul><div id="backupFeedback" class="muted" aria-live="polite"></div></div></section>
+<footer>Local access-code lock · Encrypted browser autosave · Back up regularly</footer>
+</main></div></div>
+<script>'use strict';
+const STATUSES=['To Apply','Applied','Follow-up','Replied','Screening','Interview','Test task','Offer','Rejected','Withdrawn','Closed / No Response'];
+const COLORS={'To Apply':'blue','Applied':'orange','Follow-up':'purple','Replied':'blue','Screening':'blue','Interview':'blue','Test task':'purple','Offer':'green','Rejected':'red','Withdrawn':'gray','Closed / No Response':'gray'};
+const LEGACY={'Lead / saved':'To Apply','To tailor':'To Apply','Ready to apply':'To Apply','Follow-up due':'Follow-up','Assessment':'Test task','Ghosted / closed':'Closed / No Response','Ghosted/Closed':'Closed / No Response'};
+const POSITIVE=new Set(['Replied','Screening','Interview','Test task','Offer']);
+const TERMINAL=new Set(['Rejected','Withdrawn','Closed / No Response']);
+const FIELDS=['company','role','source','hourly','retainer','date','resume','contact','status','jobUrl','next','nextDate','notes','jobText','cvText','coverText','extractText','followupMode','firstFollowupDate','finalFollowupDate','stageSince','interviewDate','interviewTime','interviewTimeZone','interviewAlarm','interviewNotes'];
+const BOOLS=['sent','replied','interviewed'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newId=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const asBool=x=>x===true||x===1||x==='1'||String(x).toLowerCase()==='true';
+function safeUrl(x){try{const u=new URL(String(x||'').trim());return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function canonicalUrl(x){const raw=safeUrl(x);if(!raw)return '';const u=new URL(raw);u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_|^(fbclid|gclid|ref|trackingId|trk|source)$/i.test(k))u.searchParams.delete(k);u.searchParams.sort();return (u.hostname.toLowerCase().replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search).toLowerCase()}
+const urls=t=>Array.from(String(t||'').matchAll(/https?:\/\/[^\s<>"']+/gi),m=>m[0].replace(/[),.;\]]+$/g,'')).filter(safeUrl);
+function postingUrl(t){return urls(t).find(x=>/linkedin\.com\/jobs\/view|onlinejobs\.ph\/jobseekers\/job|upwork\.com\/(jobs|freelance-jobs)\/|indeed\.[^/]+\/viewjob|\/job[s]?\/|\/careers?\/|[?&](jk|jobid|job_id)=/i.test(x))||''}
+function migrateRecord(a){
+ if(!a||typeof a!=='object'||Array.isArray(a))throw Error('A record is not valid.');
+ const out={};FIELDS.forEach(k=>out[k]=String(a[k]??''));
+ out.id=String(a.id||newId());out.status=LEGACY[out.status]||out.status||'To Apply';if(!STATUSES.includes(out.status))out.status='To Apply';
+ out.jobText=out.jobText||String(a.fullJobText||a.jobPostText||a.jobDescription||'');out.cvText=out.cvText||String(a.resumeText||a.cvUsed||'');out.coverText=out.coverText||String(a.coverLetter||'');
+ out.jobUrl=safeUrl(out.jobUrl)||safeUrl(a.url)||safeUrl(a.jobLink)||postingUrl(out.notes)||urls(out.notes)[0]||postingUrl(out.jobText);
+ out.sent=a.sent==null?(!['To Apply','Withdrawn','Closed / No Response'].includes(out.status)||((out.status==='Withdrawn'||out.status==='Closed / No Response')&&!!out.date)):asBool(a.sent);
+ out.replied=a.replied==null?POSITIVE.has(out.status):asBool(a.replied);
+ out.interviewed=a.interviewed==null?out.status==='Interview':asBool(a.interviewed);
+ if(out.interviewed)out.replied=true;if(out.replied)out.sent=true;
+ out.createdAt=String(a.createdAt||out.date||'');out.updatedAt=String(a.updatedAt||out.createdAt||'');
+ // Keep earlier custom actions intact. Blank legacy schedules adopt the new plan.
+ out.followupMode=['auto','manual'].includes(out.followupMode)?out.followupMode:(out.next||out.nextDate?'manual':'auto');
+ out.stageSince=validDate(out.stageSince)?out.stageSince:(validDate(out.updatedAt.slice(0,10))?out.updatedAt.slice(0,10):validDate(out.date)?out.date:iso());
+ out.firstFollowupDate=validDate(out.firstFollowupDate)?out.firstFollowupDate:'';
+ out.finalFollowupDate=validDate(out.finalFollowupDate)?out.finalFollowupDate:'';
+ out.interviewDate=validDate(out.interviewDate)?out.interviewDate:'';
+ out.interviewTime=validTime(out.interviewTime)?out.interviewTime:'';out.interviewAlarm=reminderLead(out);
+ if(!out.interviewDate){out.interviewTime='';out.interviewTimeZone=''}
+ reschedule(out);return out;
+}
+function fresh(){return {apps:[],checks:{},metrics:{},weeklyMetrics:{},version:6,alarmReceipts:{},updatedAt:0}}
+let db=fresh(),dbHandle=null,ready=false,active='dashboard',formBaseline='',saving=false,formStatus='To Apply';
+function migrateState(s){if(!s||!Array.isArray(s.apps))throw Error('Invalid backup: applications array is missing.');
+ const next=fresh(),ids=new Set();next.apps=s.apps.map(a=>{const x=migrateRecord(a);if(!x.company.trim()||!x.role.trim())throw Error('Every application needs a company and role.');if(ids.has(x.id))x.id=newId();ids.add(x.id);return x});
+ next.checks=s.checks&&typeof s.checks==='object'&&!Array.isArray(s.checks)?s.checks:{};
+ next.weeklyMetrics=s.weeklyMetrics&&typeof s.weeklyMetrics==='object'&&!Array.isArray(s.weeklyMetrics)?s.weeklyMetrics:{};
+ if(s.metrics&&typeof s.metrics==='object'&&s.metrics.week)next.weeklyMetrics[s.metrics.week]=s.metrics;
+ next.alarmReceipts=s.alarmReceipts&&typeof s.alarmReceipts==='object'&&!Array.isArray(s.alarmReceipts)?Object.fromEntries(Object.entries(s.alarmReceipts).filter(([k,v])=>typeof v==='number'&&Number.isFinite(v))):{};next.updatedAt=Number(s.updatedAt)||0;return next}
+function iso(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function validDate(x){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(x)))return false;const [y,m,d]=x.split('-').map(Number),n=new Date(y,m-1,d,12);return iso(n)===x}
+function localDate(x){const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d,12)}
+function addDays(x,n){const d=localDate(x);d.setDate(d.getDate()+n);return iso(d)}
+function addBusinessDays(x,n){const d=localDate(x);while(n>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n--}return iso(d)}
+function scheduleFor(a,today=iso()){
+ const anchor=validDate(a.stageSince)?a.stageSince:today;
+ if(TERMINAL.has(a.status))return {next:'',nextDate:'',kind:'closed',info:'This status stops automatic reminders.'};
+ if(POSITIVE.has(a.status)||a.replied){
+  const labels={'Replied':'Respond to employer and confirm next steps','Screening':'Prepare for screening and confirm the schedule','Interview':'Prepare for interview and confirm the schedule','Test task':'Confirm test task instructions and deadline','Offer':'Review offer, contract and payment terms'};
+  return {next:labels[a.status]||'Review employer reply and confirm next steps',nextDate:anchor,kind:'response',info:'A positive response stops the no-response plan. Switch to Manual to enter the agreed deadline or meeting date.'};
+ }
+ if(a.status==='To Apply'||(!a.sent&&!['Applied','Follow-up'].includes(a.status)))return {next:'Review job posting, tailor CV and apply',nextDate:anchor,kind:'draft',info:'This is a saved opportunity, not yet a submitted application.'};
+ if(!validDate(a.date))return {next:'Enter the actual application date',nextDate:'',kind:'missing',info:'An actual application date is required before automatic follow-up can be scheduled.'};
+ const first=addBusinessDays(a.date,5),close=addDays(a.date,30),hasFirst=validDate(a.firstFollowupDate),hasFinal=validDate(a.finalFollowupDate);
+ const final=hasFirst?[addDays(a.date,14),addBusinessDays(a.firstFollowupDate,5)].sort().at(-1):addDays(a.date,14);
+ const base='First check-in: '+first+' · Final check-in: '+(final<close?final:'skip')+' · Review and close: '+close+'.';
+ if(today>=close||hasFinal||(hasFirst&&final>=close))return {next:'Review and close if no response',nextDate:close,kind:'close',info:base+' Confirm no pending employer timeline before changing the status to Closed / No Response.'};
+ if(!hasFirst)return {next:'Send first follow-up',nextDate:first,kind:'first',info:base+' Mark the first follow-up sent only after contacting the employer.'};
+ return {next:'Send final follow-up',nextDate:final,kind:'final',info:base+' No more than two follow-ups; respect the employer’s instructions.'};
+}
+function reschedule(a,today=iso()){if(a.followupMode==='auto'){const p=scheduleFor(a,today);a.next=p.next;a.nextDate=p.nextDate}return a}
+function followupError(a,today=iso()){
+ for(const [k,label] of [['firstFollowupDate','First follow-up'],['finalFollowupDate','Final follow-up']]){
+  const d=a[k];if(d&&!validDate(d))return label+' date is invalid.';
+  if(d&&d>today)return label+' cannot be logged in the future.';
+  if(d&&(!validDate(a.date)||d<a.date))return label+' must be on or after the actual application date.';
+ }
+ if(a.firstFollowupDate&&a.finalFollowupDate&&a.finalFollowupDate<a.firstFollowupDate)return 'The final follow-up cannot be before the first follow-up.';
+ return '';
+}
+function refreshFormSchedule(){
+ const a=readForm(),today=iso(),auto=a.followupMode==='auto',p=scheduleFor(a,today),err=followupError(a,today);
+ $('next').readOnly=auto;$('nextDate').readOnly=auto;
+ $('firstFollowupDate').max=today;$('finalFollowupDate').max=today;
+ if(auto){$('next').value=p.next;$('nextDate').value=p.nextDate}
+ $('scheduleInfo').textContent=err||(auto?p.info:'Manual mode keeps your custom next action and date. Actual follow-up dates can still be recorded; switch to Automatic to recalculate the plan.');
+ // Logging is safe only for the relevant unanswered, submitted application.
+ const canLog=!err&&validDate(a.date)&&a.date<=today&&['Applied','Follow-up'].includes(a.status)&&!a.replied&&!a.finalFollowupDate&&(auto?['first','final'].includes(p.kind):true);
+ $('logFollowup').disabled=!canLog;
+ $('logFollowup').textContent=(a.firstFollowupDate?'Mark final follow-up':'Mark first follow-up')+' sent today';
+}
+function logFollowup(){
+ const a=readForm(),today=iso(),p=scheduleFor(a,today);
+ if($('logFollowup').disabled||followupError(a,today))return;
+ const key=a.firstFollowupDate?'finalFollowupDate':'firstFollowupDate';
+ if(a.followupMode==='auto'&&p.nextDate>today&&!confirm('This follow-up is scheduled for '+p.nextDate+'. Have you actually sent it early?'))return;
+ if(!confirm('Confirm that you sent this '+(key==='firstFollowupDate'?'first':'final')+' follow-up today. No message will be sent by the tracker.'))return;
+ $(key).value=today;
+ if(a.status==='Applied'){$('status').value='Follow-up';stageChangedInForm()}else refreshFormSchedule();
+ $('recordFeedback').textContent='Follow-up logged in this form. Save application to retain it.';
+}
+function refreshStoredSchedules(){let changed=false;for(const a of db.apps){const before=a.next+'|'+a.nextDate;reschedule(a);if(before!==a.next+'|'+a.nextDate)changed=true}if(changed&&ready)save();return changed}
+let lastRefreshDay=iso();
+function refreshDay(){const today=iso();if(today!==lastRefreshDay){lastRefreshDay=today;render();if(active==='record'&&!dirty()){const a=getRec($('appId').value);if(a){refreshFormSchedule();formBaseline=JSON.stringify(readForm())}}}}
+function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t))}
+function interviewError(a){
+ if(a.interviewDate&&!validDate(a.interviewDate))return 'Enter a valid interview date.';
+ if(a.interviewTime&&!validTime(a.interviewTime))return 'Enter a valid interview time.';
+ if(!a.interviewDate&&(a.interviewTime||a.interviewTimeZone))return 'Enter an interview date, or clear the interview schedule.';
+ if(a.interviewDate&&a.interviewTime&&reminderLead(a)!=='off'){const t=resolveInterviewInstant(a);if(t.error)return t.error}
+ return '';
+}
+/* Interview alarms use saved appointments, not the separate next-action date. */
+const ALARM_OPTIONS=['off','0','5','10','15','30','60','1440'];
+const ZONE_ALIASES={
+ 'PHT':'Asia/Manila','PHST':'Asia/Manila','PHILIPPINES':'Asia/Manila','MANILA':'Asia/Manila',
+ 'ET':'America/New_York','EASTERN':'America/New_York','US EASTERN':'America/New_York',
+ 'CT':'America/Chicago','CENTRAL':'America/Chicago','US CENTRAL':'America/Chicago',
+ 'MT':'America/Denver','MOUNTAIN':'America/Denver','US MOUNTAIN':'America/Denver',
+ 'PT':'America/Los_Angeles','PACIFIC':'America/Los_Angeles','US PACIFIC':'America/Los_Angeles',
+ 'EST':'UTC-05:00','EDT':'UTC-04:00','CST':'UTC-06:00','CDT':'UTC-05:00','MST':'UTC-07:00','MDT':'UTC-06:00','PST':'UTC-08:00','PDT':'UTC-07:00',
+ 'UTC':'UTC','GMT':'UTC','Z':'UTC'
+};
+const alarmFormatters=new Map(),alarmTimeCache=new Map();
+let alarmAudio=null,alarmSoundEnabled=false,alarmNotices=new Map(),alarmNotificationStatus='',alarmChecking=false;
+function reminderLead(a){return ALARM_OPTIONS.includes(String(a.interviewAlarm))?String(a.interviewAlarm):'15'}
+function normalizedZone(s){const text=String(s||'').trim();return ZONE_ALIASES[text.toUpperCase()]||text||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
+function zoneFormat(zone){if(!alarmFormatters.has(zone)){alarmFormatters.set(zone,new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}))}return alarmFormatters.get(zone)}
+function zoneWallEpoch(epoch,zone){const p=Object.fromEntries(zoneFormat(zone).formatToParts(new Date(epoch)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)}
+function resolveInterviewInstant(a){
+ if(!validDate(a.interviewDate)||!validTime(a.interviewTime))return {error:'Enter an interview date and time to schedule an alarm.'};
+ const zone=normalizedZone(a.interviewTimeZone),cacheKey=[a.interviewDate,a.interviewTime,zone].join('|');
+ if(alarmTimeCache.has(cacheKey))return alarmTimeCache.get(cacheKey);
+ const [y,m,d]=a.interviewDate.split('-').map(Number),[hh,mm]=a.interviewTime.split(':').map(Number),wall=Date.UTC(y,m-1,d,hh,mm,0);
+ let result;
+ try{
+  const offset=zone.match(/^(?:UTC|GMT)?([+-])(\d{1,2})(?::?(\d{2}))?$/i);
+  if(offset){const h=Number(offset[2]),min=Number(offset[3]||0);if(h>14||min>59||(h===14&&min>0))throw Error('Invalid time zone offset');result={epoch:wall-(offset[1]==='-'?-1:1)*(h*60+min)*60000,zone}}
+  else{
+   zoneFormat(zone);
+   // Find offsets on both sides of a possible daylight saving transition.
+   const offsets=new Set();for(const shift of [-36,-12,0,12,36]){const sample=wall+shift*3600000;offsets.add(zoneWallEpoch(sample,zone)-sample)}
+   const matches=[...offsets].map(o=>wall-o).filter(t=>zoneWallEpoch(t,zone)===wall).sort((a,b)=>a-b);
+   result=matches.length===1?{epoch:matches[0],zone}:matches.length>1?{error:'This time occurs twice because of daylight saving. Enter an explicit UTC offset (e.g. UTC-04:00).'}:{error:'This time does not exist in that time zone because of daylight saving. Check the date and time.'};
+  }
+ }catch{result={error:'Unrecognized time zone. Use PHT, ET, CT, MT, PT, UTC, a UTC offset, or an IANA zone such as Asia/Manila.'}}
+ if(alarmTimeCache.size>2000)alarmTimeCache.clear();alarmTimeCache.set(cacheKey,result);return result
+}
+function alarmLeadLabel(lead){return lead==='off'?'Off':lead==='0'?'At interview time':lead==='1440'?'1 day before':lead==='60'?'1 hour before':lead+' min before'}
+function localAlarmTime(epoch){return new Date(epoch).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}
+function interviewReminder(a){
+ const lead=reminderLead(a);if(lead==='off'||TERMINAL.has(a.status)||!a.interviewDate)return null;
+ const when=resolveInterviewInstant(a);if(when.error)return null;
+ const due=when.epoch-Number(lead)*60000;
+ return {id:a.id,company:a.company,role:a.role,interview:when.epoch,due,lead,key:JSON.stringify([a.id,a.interviewDate,a.interviewTime,when.zone,lead]),sourceDate:a.interviewDate,sourceTime:a.interviewTime,zone:when.zone}
+}
+function dueInterviewReminders(apps,receipts,now){
+ return apps.map(interviewReminder).filter(r=>r&&r.due<=now&&now<=r.interview+5*60000&&!Object.hasOwn(receipts||{},r.key)).sort((a,b)=>a.due-b.due)
+}
+function refreshInterviewReminderPreview(){
+ const a=readForm(),lead=reminderLead(a),el=$('interviewAlarmPreview');
+ if(lead==='off'){el.textContent='Alarm is off for this interview.';return}
+ if(!a.interviewDate){el.textContent='Save an interview date and time to activate the reminder.';return}
+ if(TERMINAL.has(a.status)){el.textContent='This application is inactive. No interview alarm will play.';return}
+ const r=interviewReminder(a);if(!r){el.textContent=resolveInterviewInstant(a).error||'A date and time are required.';return}
+ el.textContent='Alarm: '+localAlarmTime(r.due)+' · Interview: '+localAlarmTime(r.interview)+' (device time). Save the application to apply changes.'
+}
+async function enableAlarmSound(test=true){
+ const AudioCtor=globalThis.AudioContext||globalThis.webkitAudioContext;
+ if(!AudioCtor){$('alarmSoundState').textContent='Audio is unavailable in this browser.';return false}
+ try{
+  if(!alarmAudio||alarmAudio.state==='closed')alarmAudio=new AudioCtor();
+  await alarmAudio.resume();alarmSoundEnabled=alarmAudio.state==='running';
+  $('alarmSoundState').textContent=alarmSoundEnabled?'Chime enabled for this open tab.':'Sound blocked. Click Test chime again.';
+  if(alarmSoundEnabled&&test)playInterviewChime();
+  return alarmSoundEnabled
+ }catch{$('alarmSoundState').textContent='Sound could not be enabled. Check browser audio settings.';return false}
+}
+function playInterviewChime(){
+ if(!alarmSoundEnabled||!alarmAudio||alarmAudio.state!=='running')return false;
+ try{
+  // Original short, bright bell-style melody (not a copied proprietary tone).
+  const ctx=alarmAudio,t=ctx.currentTime+.04;
+  [[659.25,0],[880,.16],[1046.5,.33],[784,.59]].forEach(([freq,delay])=>{
+   const start=t+delay;for(const [ratio,volume,duration] of [[1,.12,.31],[2,.025,.2]]){
+    const oscillator=ctx.createOscillator(),gain=ctx.createGain();oscillator.type='sine';oscillator.frequency.value=freq*ratio;
+    gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    oscillator.connect(gain);gain.connect(ctx.destination);oscillator.start(start);oscillator.stop(start+duration+.03)
+   }
+  });return true
+ }catch{return false}
+}
+async function enableInterviewNotifications(){
+ if(!('Notification'in globalThis)){alarmNotificationStatus='Desktop notifications are unavailable in this browser.';renderAlarmPanel();return}
+ try{const status=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+ alarmNotificationStatus=status==='granted'?'Desktop notifications enabled.':status==='denied'?'Desktop notifications blocked. Use the in-app reminder and chime.':'Desktop notification permission not granted.';
+ }catch{alarmNotificationStatus='Desktop notifications are not supported for this local file.'}
+ renderAlarmPanel()
+}
+function desktopInterviewReminder(r){
+ if(!('Notification'in globalThis)||Notification.permission!=='granted')return;
+ try{const n=new Notification('Interview reminder',{body:r.company+' · '+r.role+'\n'+localAlarmTime(r.interview),tag:'interview-'+r.id,silent:true});
+  n.onclick=()=>{window.focus();openRecord(r.id);n.close()};setTimeout(()=>n.close(),25000)
+ }catch{alarmNotificationStatus='Desktop notification could not be shown. In-app reminder is active.'}
+}
+function renderAlarmPanel(){
+ if(!ready)return;
+ const now=Date.now(),receipts=db.alarmReceipts||{},activeReminders=db.apps.map(interviewReminder).filter(Boolean);
+ const upcoming=activeReminders.filter(r=>r.interview>=now&&!Object.hasOwn(receipts,r.key)).sort((a,b)=>a.due-b.due);
+ // Remove stale banners if appointment was rescheduled, removed, or closed.
+ const keys=new Set(activeReminders.map(r=>r.key));for(const k of [...alarmNotices.keys()])if(!keys.has(k))alarmNotices.delete(k);
+ $('alarmNoticeCount').textContent=alarmNotices.size?alarmNotices.size+' interview reminder'+(alarmNotices.size===1?'':'s'):'No active alarm';
+ $('alarmNoticePanel').classList.toggle('hidden',!alarmNotices.size);
+ $('alarmGlobalBanner').classList.toggle('hidden',!alarmNotices.size);
+ $('alarmGlobalTitle').textContent=alarmNotices.size+' interview reminder'+(alarmNotices.size===1?'':'s');
+ $('alarmGlobalText').textContent=[...alarmNotices.values()].slice(0,3).map(r=>r.company+' · '+localAlarmTime(r.interview)).join(' | ');
+ $('alarmNoticeRows').innerHTML=[...alarmNotices.values()].map(r=>'<div class="alarm-notice-row"><div><strong>'+esc(r.company)+' · '+esc(r.role)+'</strong><div class="muted compact">Interview '+esc(localAlarmTime(r.interview))+' · '+esc(alarmLeadLabel(r.lead))+'</div></div><div class="actions"><button type="button" class="small" data-open="'+esc(r.id)+'">Open record</button><button type="button" class="small" data-dismiss-alarm="'+esc(r.key)+'">Dismiss</button></div></div>').join('');
+ $('alarmNext').textContent=upcoming.length?'Next alarm: '+localAlarmTime(upcoming[0].due)+' · '+upcoming[0].company+' ('+alarmLeadLabel(upcoming[0].lead)+')':'No upcoming interview alarms.';
+ const unscheduled=db.apps.filter(a=>a.interviewDate&&!TERMINAL.has(a.status)&&reminderLead(a)!=='off'&&!interviewReminder(a)).length;
+ $('alarmScheduleWarning').textContent=unscheduled?unscheduled+' scheduled interview'+(unscheduled===1?' needs':'s need')+' a valid time or time zone before an alarm can play.':'';
+ $('alarmSoundState').textContent=alarmSoundEnabled&&alarmAudio?.state==='running'?'Chime enabled for this open tab.':'Click Test chime to enable interview sound for this tab.';
+ $('alarmDesktopState').textContent=alarmNotificationStatus||(('Notification'in globalThis)&&Notification.permission==='granted'?'Desktop notifications enabled.':'Desktop notifications are optional.');
+}
+function checkInterviewAlarms(now=Date.now()){
+ if(!ready||alarmChecking)return;alarmChecking=true;
+ try{
+  db.alarmReceipts=db.alarmReceipts||{};
+  const due=dueInterviewReminders(db.apps,db.alarmReceipts,now);
+  if(due.length){
+   for(const r of due){db.alarmReceipts[r.key]=now;alarmNotices.set(r.key,r);desktopInterviewReminder(r)}
+   playInterviewChime();save().then(ok=>{if(!ok)$('alarmDesktopState').textContent='Alarm shown, but receipt could not be saved. A repeat may occur after reopening.'});
+  }
+  renderAlarmPanel()
+ }finally{alarmChecking=false}
+}
+function dismissAlarm(key){alarmNotices.delete(key);renderAlarmPanel()}
+function isFollowupAction(a,p){
+ if(a.followupMode==='auto')return ['first','final'].includes(p.kind);
+ return /\bfollow[\s‐‑–—-]*up\b|\bcheck[\s‐‑–—-]*in\b|\b(?:check|request|ask for)\s+(?:an?\s+)?(?:status|update)\b/i.test(a.next||'');
+}
+function calendarEvents(apps=db.apps,today=iso()){
+ const events=[];
+ for(const a of apps){
+  if(TERMINAL.has(a.status))continue;
+  const auto=a.followupMode==='auto',p=auto?scheduleFor(a,today):{next:a.next,nextDate:a.nextDate};
+  if(p.next&&validDate(p.nextDate)){
+   const kind=isFollowupAction(a,p)?'followup':'action';
+   events.push({id:a.id,company:a.company,role:a.role,status:a.status,kind,date:p.nextDate,title:p.next,overdue:p.nextDate<today,time:'',zone:''});
+  }
+  if(validDate(a.interviewDate))events.push({id:a.id,company:a.company,role:a.role,status:a.status,kind:'interview',date:a.interviewDate,title:'Interview',overdue:false,time:validTime(a.interviewTime)?a.interviewTime:'',zone:a.interviewTimeZone||''});
+ }
+ return events.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.overdue)-Number(a.overdue)||((a.kind==='interview'?0:1)-(b.kind==='interview'?0:1))||(a.time||'').localeCompare(b.time||'')||a.company.localeCompare(b.company)||a.id.localeCompare(b.id));
+}
+function calColor(e){return e.overdue?'cal-overdue':e.kind==='interview'?'cal-interview':e.kind==='followup'?'cal-followup':'cal-action'}
+function calendarDateLabel(d){return localDate(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function dayGap(a,b){const [ay,am,ad]=a.split('-').map(Number),[by,bm,bd]=b.split('-').map(Number);return Math.round((Date.UTC(by,bm-1,bd)-Date.UTC(ay,am-1,ad))/86400000)}
+function eventRecordLink(e){return '<a href="#record" data-open="'+esc(e.id)+'" class="company">'+esc(e.company)+'</a><div class="sub">'+esc(e.role)+'</div>'}
+function dayLate(e,today){const n=dayGap(e.date,today);return n+' day'+(n===1?'':'s')+' late'}
+function attentionRow(e,today){return '<div class="attention-row"><div>'+eventRecordLink(e)+'</div><div class="agenda-desc"><strong>'+esc(e.title)+'</strong><div class="sub">Due '+esc(e.date)+' · '+esc(e.status)+'</div></div><span class="pill red">'+esc(dayLate(e,today))+'</span></div>'}
+function renderOverdue(events,today=iso()){
+ const overdue=events.filter(e=>e.overdue&&e.kind==='followup'),todayF=events.filter(e=>e.kind==='followup'&&e.date===today),other=events.filter(e=>e.overdue&&e.kind==='action');
+ $('overduePanel').classList.toggle('has-overdue',overdue.length>0);
+ $('overdueBadge').className='pill '+(overdue.length?'red':'green');$('overdueBadge').textContent=overdue.length+' overdue';
+ $('overdueSummary').textContent=(overdue.length?overdue.length+' follow-up'+(overdue.length===1?' is':'s are')+' past the due date. Review the records below.':'No overdue follow-ups.')+' '+todayF.length+' due today.';
+ $('overdueRows').innerHTML=overdue.map(e=>attentionRow(e,today)).join('');
+ $('otherOverdueFold').classList.toggle('hidden',other.length===0);
+ $('otherOverdueTitle').textContent='Other overdue next actions ('+other.length+')';
+ $('otherOverdueRows').innerHTML=other.map(e=>attentionRow(e,today)).join('');
+}
+let calendarSelected=iso(),calendarMonthKey=calendarSelected.slice(0,7);
+function monthDays(key){
+ const first=key+'-01',start=localDate(first),offset=(start.getDay()+6)%7;
+ const last=new Date(start.getFullYear(),start.getMonth()+1,0,12).getDate(),count=Math.ceil((offset+last)/7)*7;
+ return Array.from({length:count},(_,i)=>addDays(first,i-offset));
+}
+function selectCalendarDay(date){if(!validDate(date))return;calendarSelected=date;calendarMonthKey=date.slice(0,7);renderCalendar()}
+function shiftCalendar(delta){
+ const start=localDate(calendarMonthKey+'-01');start.setMonth(start.getMonth()+delta);calendarMonthKey=iso(start).slice(0,7);
+ const max=new Date(start.getFullYear(),start.getMonth()+1,0,12).getDate(),n=Math.min(Number(calendarSelected.slice(8)),max);
+ calendarSelected=calendarMonthKey+'-'+String(n).padStart(2,'0');renderCalendar()
+}
+function renderCalendar(){
+ const today=iso(),events=calendarEvents(db.apps,today),grouped=new Map();
+ events.forEach(e=>{if(!grouped.has(e.date))grouped.set(e.date,[]);grouped.get(e.date).push(e)});
+ renderOverdue(events,today);
+ const m=localDate(calendarMonthKey+'-01'),monthEvents=events.filter(e=>e.date.slice(0,7)===calendarMonthKey);
+ $('calendarMonth').textContent=m.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const interviews=monthEvents.filter(e=>e.kind==='interview').length,actions=monthEvents.length-interviews;
+ $('calendarMonthSummary').textContent=actions+' next action'+(actions===1?'':'s')+' · '+interviews+' interview'+(interviews===1?'':'s');
+ const headers=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="cal-weekday">'+d+'</div>').join('');
+ $('calendarGrid').innerHTML=headers+monthDays(calendarMonthKey).map(date=>{
+  const list=grouped.get(date)||[],className='cal-day'+(date.slice(0,7)!==calendarMonthKey?' outside':'')+(date===today?' today':'')+(date===calendarSelected?' selected':'');
+  const label=calendarDateLabel(date)+' · '+list.length+' scheduled '+(list.length===1?'entry':'entries');
+  const day='<button type="button" class="cal-date-btn" data-cal-day="'+date+'" aria-label="'+esc(label)+'" aria-pressed="'+(date===calendarSelected)+'" '+(date===today?'aria-current="date"':'')+'><span>'+Number(date.slice(8))+'</span>'+(date===today?'<span class="cal-today-label">Today</span>':'')+'</button>';
+  const entries=list.slice(0,3).map(e=>'<a href="#record" data-open="'+esc(e.id)+'" class="cal-event '+calColor(e)+'" title="'+esc(e.company+' · '+e.title+(e.time?' · '+e.time+' '+e.zone:''))+'" aria-label="'+esc(e.company+' — '+e.title)+'">'+esc((e.kind==='interview'?'Interview · ':e.kind==='followup'?'Follow-up · ':'')+e.company)+'</a>').join('');
+  const more=list.length>3?'<button type="button" class="cal-more" data-cal-day="'+date+'" aria-label="View all '+list.length+' entries on '+esc(calendarDateLabel(date))+'">+'+(list.length-3)+' more</button>':'';
+  return '<div class="'+className+'">'+day+entries+more+'</div>';
+ }).join('');
+ const selected=grouped.get(calendarSelected)||[];
+ $('calendarDayHeading').textContent=calendarDateLabel(calendarSelected);
+ $('calendarDayCount').textContent=selected.length+' entr'+(selected.length===1?'y':'ies');
+ $('calendarDayRows').innerHTML=selected.map(e=>{
+  const label=e.kind==='interview'?'Interview':e.overdue?dayLate(e,today):e.kind==='followup'?'Follow-up':'Next action';
+  const desc=e.kind==='interview'?(e.time?e.time+' '+e.zone:'Time not entered'+(e.zone?' · '+e.zone:'')):e.title;
+  return '<div class="agenda-row"><div>'+eventRecordLink(e)+'</div><div class="agenda-desc">'+esc(desc.trim())+'<div class="sub">'+esc(e.status)+'</div></div><span class="cal-key '+calColor(e)+'">'+esc(label)+'</span></div>';
+ }).join('')||'<div class="empty">Nothing scheduled for this date.</div>';
+}
+const FOLLOWUP_TEMPLATES=[
+ {key:'first',title:'First follow-up',when:'5th business day',subject:'Following up on my application – [Role]',body:'Hi [Contact],\n\nI hope you’re doing well. I’m following up on my application for the [Role] position at [Company]. I remain very interested in the opportunity and would be happy to provide any additional information about my accounting background, QuickBooks Online training, and availability.\n\nThank you for your time and consideration.\n\nBest regards,\nWilliam Fernan'},
+ {key:'final',title:'Final follow-up',when:'Around day 14',subject:'Final follow-up – [Role] application',body:'Hi [Contact],\n\nI wanted to check in once more regarding my application for the [Role] position at [Company]. I understand your team may be busy, and I appreciate your consideration. If the role is still open, I would welcome the opportunity to discuss how I can support your bookkeeping needs.\n\nThank you again, and I wish your team all the best.\n\nBest regards,\nWilliam Fernan'},
+ {key:'reply',title:'Respond to a recruiter',when:'After a positive reply',subject:'Re: [Role] opportunity',body:'Hi [Contact],\n\nThank you for getting back to me about the [Role] opportunity at [Company]. I’m interested in learning more about your bookkeeping requirements and the next steps. Please let me know the preferred schedule, time zone, and any information you need from me.\n\nBest regards,\nWilliam Fernan'},
+ {key:'interview',title:'Post-interview thank-you',when:'Within 24 hours of interview',subject:'Thank you – [Role] interview',body:'Hi [Contact],\n\nThank you for taking the time to speak with me about the [Role] opportunity at [Company]. I appreciated learning more about your team and bookkeeping needs. I’m interested in the role and would be glad to provide any additional information or complete the next agreed step.\n\nBest regards,\nWilliam Fernan'},
+ {key:'timeline',title:'Request an update after an agreed timeline',when:'After employer’s stated date',subject:'Checking in – [Role] hiring update',body:'Hi [Contact],\n\nI’m following up as we discussed regarding the [Role] position at [Company]. I remain interested and would appreciate any update on the expected next steps. Please let me know if there is anything else I can provide.\n\nThank you for your time.\n\nBest regards,\nWilliam Fernan'}
+];
+function templateMessage(t,scope){
+ let msg='Subject: '+t.subject+'\n\n'+t.body;if(scope==='record'){const a=readForm();msg=msg.replace(/\[Company\]/g,()=>a.company||'[Company]').replace(/\[Role\]/g,()=>a.role||'[Role]').replace(/\[Contact\]/g,()=>a.contact&&!a.contact.includes('@')&&!/^https?:/i.test(a.contact)?a.contact:'[Contact]')}return msg
+}
+function renderTemplates(scope){const parent=$(scope==='record'?'recordTemplateList':'strategyTemplateList');parent.innerHTML=FOLLOWUP_TEMPLATES.map(t=>'<div class="followup-box"><div class="row"><strong>'+esc(t.title)+'</strong><span class="pill gray">'+esc(t.when)+'</span></div><pre class="template-text">'+esc(templateMessage(t,scope))+'</pre><button type="button" class="small" data-template="'+t.key+'" data-scope="'+scope+'">Copy template</button></div>').join('')}
+async function copyTemplate(key,scope){
+ const t=FOLLOWUP_TEMPLATES.find(x=>x.key===key);if(!t)return;const msg=templateMessage(t,scope),feedback=$(scope==='record'?'recordCopyFeedback':'strategyCopyFeedback');
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);feedback.textContent='Template copied. Review and personalize before sending.';return}}catch{}
+ try{const el=document.createElement('textarea');el.value=msg;el.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw Error('Copy unavailable');feedback.textContent='Template copied. Review and personalize before sending.'}catch{feedback.textContent='Clipboard unavailable. Select and copy the template text manually.'}
+}
+function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function weekMetrics(){const key=iso(weekStart());return db.weeklyMetrics[key]??=( {week:key,network:0,linkedin:0,practice:0} )}
+function indicator(msg,error=false){$('saveIndicator').textContent=msg;$('saveIndicator').classList.toggle('error',error)}
+/* This is a local access gate, not server authentication. */
+const LOCK_SALT='SrLdZc6VgowlAcRuhN5TBAt3dxry0gNtt7qTJjdeMIA=',LOCK_VERIFIER='0HSwbDDyDWO1zvPOWuUbUKorB9oK8Mj0lHpwWWLplSQ=',VAULT_ID='a516a0c4ffe7a50c370c13a3';
+const PREVIOUS_KEY_IV='9ZziAmT+cf2rdLPx',PREVIOUS_KEY_WRAPPED='GKk9IaReYNjWWgwvtI+FOr2MarrSdjzjRGlY7tyZYsYpxYpt6N8kvcmsimOuMndy';
+const VAULT_KEY='jobApplicationTrackerLocked:'+VAULT_ID;
+const LOCK_ROUNDS=600000;
+let vaultCryptoKey=null,storageAvailable=false,lastSaveOk=true,unlocking=false;
+const encoder=new TextEncoder(),decoder=new TextDecoder();
+function from64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function to64(bytes){let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(str)}
+function normalizedCode(raw){return String(raw||'').trim().toUpperCase().replace(/[\s-]/g,'')}
+async function verifyAccessCode(raw){
+ if(!globalThis.crypto?.subtle)throw Error('Browser encryption is unavailable. Open the downloaded file directly in a recent Chrome, Edge or Opera browser.');
+ const value=normalizedCode(raw);
+ if(!/^[A-Z0-9]{8}$/.test(value))return null;
+ const material=await crypto.subtle.importKey('raw',encoder.encode(value),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:from64(LOCK_SALT),iterations:LOCK_ROUNDS},material,512));
+ const verification=new Uint8Array(await crypto.subtle.digest('SHA-256',bits.subarray(32))),expected=from64(LOCK_VERIFIER);
+ let diff=0;for(let i=0;i<expected.length;i++)diff|=verification[i]^expected[i];
+ if(diff){bits.fill(0);return null}
+ const key=await crypto.subtle.importKey('raw',bits.subarray(0,32),{name:'AES-GCM'},false,['encrypt','decrypt']);bits.fill(0);return key
+}
+async function previousMigrationKey(newKey){
+ const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(PREVIOUS_KEY_IV),additionalData:encoder.encode(VAULT_ID+'|previous-key'),tagLength:128},newKey,from64(PREVIOUS_KEY_WRAPPED)));
+ try{return await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt'])}finally{raw.fill(0)}
+}
+async function encryptSnapshot(snapshot,key,updatedAt){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),aad=encoder.encode(VAULT_ID+'|'+String(updatedAt));
+ const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,encoder.encode(snapshot)));
+ return {format:1,updatedAt,iv:to64(iv),data:to64(ciphertext)}
+}
+async function decryptSnapshot(envelope,key){
+ if(!envelope||envelope.format!==1||typeof envelope.data!=='string'||typeof envelope.iv!=='string'||!Number.isSafeInteger(envelope.updatedAt))throw Error('Invalid encrypted record');
+ const iv=from64(envelope.iv);if(iv.length!==12)throw Error('Invalid encrypted record');
+ const aad=encoder.encode(VAULT_ID+'|'+String(envelope.updatedAt));
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,from64(envelope.data));
+ return JSON.parse(decoder.decode(raw))
+}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}const req=indexedDB.open('JobApplicationTrackerVault_'+VAULT_ID,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('state'))req.result.createObjectStore('state')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Database blocked'))})}
+async function load(){
+ const candidates=[];let readError=false,accessible=false;
+ try{dbHandle=await openDB();if(dbHandle){const req=dbHandle.transaction('state','readonly').objectStore('state').get('main');const val=await new Promise((r,j)=>{req.onsuccess=()=>r(req.result);req.onerror=()=>j(req.error)});accessible=true;if(val)candidates.push(val)}}catch{dbHandle=null;readError=true}
+ try{const v=localStorage.getItem(VAULT_KEY);accessible=true;if(v){try{candidates.push(JSON.parse(v))}catch{candidates.push(null);readError=true}}}catch{readError=true}
+ if(!accessible)throw Error('Browser storage is unavailable. Open this file in a normal browser window, not private mode.');
+ let recovered=false,migrated=false,legacyKey=null;
+ for(const candidate of candidates.sort((a,b)=>(Number(b?.updatedAt)||0)-(Number(a?.updatedAt)||0))){
+  try{db=migrateState(await decryptSnapshot(candidate,vaultCryptoKey));recovered=true;break}catch{}
+  try{legacyKey=legacyKey||await previousMigrationKey(vaultCryptoKey);db=migrateState(await decryptSnapshot(candidate,legacyKey));recovered=true;migrated=true;break}catch{readError=true}
+ }
+ if(candidates.length&&!recovered)throw Error('Existing encrypted records could not be opened. No data was overwritten. Restore a backup.');
+ storageAvailable=accessible;ready=true;lastSaveOk=true;render();
+ if(migrated){const ok=await save();indicator(ok?'Previous records migrated to new access code':'Migration save failed — export a backup now',!ok)}
+ else indicator(readError?'Encrypted storage warning — back up now':'Encrypted local autosave ready',readError);
+}
+let queue=Promise.resolve();
+function save(){
+ if(!ready||!vaultCryptoKey){indicator('Tracker is locked',true);return Promise.resolve(false)}
+ db.updatedAt=Math.max(Date.now(),(Number(db.updatedAt)||0)+1);const snapshot=JSON.stringify(db),timestamp=db.updatedAt,key=vaultCryptoKey;
+ queue=queue.catch(()=>{}).then(async()=>{
+  let ok=false,encrypted;try{encrypted=await encryptSnapshot(snapshot,key,timestamp)}catch{lastSaveOk=false;indicator('Could not encrypt changes — export a backup',true);return false}
+  try{if(dbHandle){const tx=dbHandle.transaction('state','readwrite');tx.objectStore('state').put(encrypted,'main');await new Promise((r,j)=>{tx.oncomplete=r;tx.onerror=()=>j(tx.error);tx.onabort=()=>j(tx.error)});ok=true}}catch{}
+  try{localStorage.setItem(VAULT_KEY,JSON.stringify(encrypted));ok=true}catch{}
+  lastSaveOk=ok;indicator(ok?'Encrypted save · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Not saved — export a backup now',!ok);return ok
+ });return queue
+}
+function lockFeedback(text,error=false){$('lockFeedback').textContent=text;$('lockFeedback').classList.toggle('lock-error',error);$('accessCode').setAttribute('aria-invalid',String(error))}
+function lockBusy(on){unlocking=on;$('lockSubmit').disabled=on;$('accessCode').readOnly=on;$('lockSpinner').hidden=!on;$('lockButtonText').textContent=on?'Verifying…':'Unlock tracker';$('lockForm').setAttribute('aria-busy',String(on))}
+async function unlockTracker(e){
+ e.preventDefault();if(unlocking||ready)return;
+ if(!$('accessCode').value.trim()){lockFeedback('Please enter your access code.',true);$('accessCode').focus();return}
+ lockBusy(true);lockFeedback('');
+ try{
+  const key=await verifyAccessCode($('accessCode').value);$('accessCode').value='';
+  if(!key){lockFeedback('Invalid access code. Please try again.',true);return}
+  vaultCryptoKey=key;await load();
+  $('lockPage').hidden=true;document.body.classList.remove('tracker-locked');$('trackerShell').hidden=false;setView('dashboard');
+ }catch(err){vaultCryptoKey=null;ready=false;lockFeedback(err.message||'Unable to open tracker.',true)}
+ finally{lockBusy(false);if(!ready)$('accessCode').focus()}
+}
+async function relockTracker(){
+ if(!ready||saving||!allowLeave())return;
+ await queue;
+ if(!lastSaveOk&&!confirm('The last save failed. Export a backup first if you need to keep these changes. Lock anyway?'))return;
+ ready=false;vaultCryptoKey=null;db=fresh();if(dbHandle){dbHandle.close();dbHandle=null}location.reload()
+}
+function optionList(selected){return STATUSES.map(s=>'<option class="status-'+COLORS[s]+'" '+(s===selected?'selected':'')+'>'+esc(s)+'</option>').join('')}
+function styleSelect(el){el.classList.remove(...Object.values(COLORS).map(x=>'status-'+x));if(COLORS[el.value])el.classList.add('status-'+COLORS[el.value])}
+function selectStatus(a){return '<select class="status-select status-'+COLORS[a.status]+'" data-status-id="'+esc(a.id)+'" aria-label="Status for '+esc(a.company)+'">'+optionList(a.status)+'</select>'}
+function getRec(id){return db.apps.find(a=>a.id===id)}
+function openRecordLink(a){return '<a href="#record" data-open="'+esc(a.id)+'" class="company">'+esc(a.company)+'</a><div class="sub">'+esc(a.role)+'</div>'}
+function jobLink(a){const u=safeUrl(a.jobUrl);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Open Job ↗</a>':'<span class="muted">—</span>'}
+function sortedApps(){return [...db.apps].sort((a,b)=>(b.createdAt||b.date).localeCompare(a.createdAt||a.date))}
+function renderSidebar(){const q=norm($('savedSearch').value);const arr=sortedApps().filter(a=>!q||norm(a.company+' '+a.role).includes(q));$('sideCount').textContent=db.apps.length;$('savedList').innerHTML=arr.map(a=>'<button class="savedlink '+(active==='record'&&$('appId').value===a.id?'active':'')+'" data-open="'+esc(a.id)+'"><span>'+esc(a.company)+'</span><span class="sub">'+esc(a.role)+'</span><span style="margin-top:4px;display:inline-flex" class="pill '+COLORS[a.status]+'">'+esc(a.status)+'</span></button>').join('')||'<div class="muted compact" style="padding:9px">No matching saved records.</div>'}
+function setProgress(k,n,t){$('p'+k).textContent=n+' / '+t;$('bar'+k).style.width=Math.min(100,n/t*100)+'%'}
+function renderStats(){
+ const apps=db.apps,sent=apps.filter(a=>a.sent),replies=sent.filter(a=>a.replied).length,interviews=sent.filter(a=>a.interviewed).length,start=iso(weekStart()),end=new Date(weekStart());end.setDate(end.getDate()+7);
+ const count=sent.filter(a=>a.date&&a.date>=start&&a.date<iso(end)).length,due=calendarEvents(apps,iso()).filter(e=>e.kind==='followup'&&e.date<=iso()).length;
+ $('sTotal').textContent=apps.length;$('sWeek').textContent=count+' / 15';$('sInterviews').textContent=interviews;$('sDue').textContent=due;$('sResponse').textContent=sent.length?Math.round(replies/sent.length*100)+'%':'—';$('weekLabel').textContent='Week of '+start;
+ setProgress('Apps',count,15);let m=weekMetrics();setProgress('Network',Number(m.network)||0,5);setProgress('Linkedin',Number(m.linkedin)||0,2);setProgress('Practice',Number(m.practice)||0,3);
+ $('pipeline').innerHTML=STATUSES.map(s=>{let n=apps.filter(a=>a.status===s).length;return '<div class="listline"><div class="row"><span class="pill '+COLORS[s]+'">'+esc(s)+'</span><strong>'+n+'</strong></div><div class="progress" style="margin-top:5px"><span style="width:'+(apps.length?n/apps.length*100:0)+'%"></span></div></div>'}).join('');
+ $('recentRows').innerHTML=sortedApps().slice(0,8).map(a=>'<tr><td>'+openRecordLink(a)+'</td><td>'+esc(a.source||'—')+'</td><td>'+esc(a.date||'—')+'</td><td>'+esc(a.resume||'—')+'</td><td>'+selectStatus(a)+'</td><td>'+jobLink(a)+'</td></tr>').join('');$('recentEmpty').classList.toggle('hidden',apps.length>0);
+ const upcoming=apps.filter(a=>a.next&&a.nextDate&&!TERMINAL.has(a.status)).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,12);
+ $('nextActions').innerHTML=upcoming.map(a=>'<div class="listline"><div class="row">'+openRecordLink(a)+'<span class="pill '+(a.nextDate<=iso()?'orange':'gray')+'">'+esc(a.nextDate)+'</span></div><div class="muted">'+esc(a.next)+'</div></div>').join('')||'<div class="empty">No next actions scheduled.</div>';
+ $('todayTasks').innerHTML=TASKS.map((t,i)=>'<label class="task '+(taskChecked(new Date(),i)?'done':'')+'"><input type="checkbox" data-task="'+i+'" '+(taskChecked(new Date(),i)?'checked':'')+'><span><span class="taskname">'+esc(t[0])+'</span><small>'+esc(t[1])+'</small></span></label>').join('');
+}
+function renderMetrics(key,target,empty,threshold){const groups=new Map();for(const a of db.apps.filter(a=>a.sent)){const label=a[key].trim()||'Unspecified',k=norm(label);let x=groups.get(k);if(!x)groups.set(k,x={label,sent:0,replies:0,interviews:0});x.sent++;if(a.replied)x.replies++;if(a.interviewed)x.interviews++}
+ const list=[...groups.values()].sort((a,b)=>b.sent-a.sent||a.label.localeCompare(b.label));$(target).innerHTML=list.map(x=>{const rate=Math.round(x.replies/x.sent*100),verdict=x.sent<threshold?'Need '+(threshold-x.sent)+' more sends':x.replies?'Review performance':'Review targeting';return '<tr><td><strong>'+esc(x.label)+'</strong></td><td>'+x.sent+'</td><td>'+x.replies+'</td><td>'+rate+'%</td><td>'+x.interviews+'</td><td class="metricverdict">'+esc(verdict)+'</td></tr>'}).join('');$(empty).classList.toggle('hidden',list.length>0)}
+function fillFilters(){let old=$('statusFilter').value,os=$('sourceFilter').value;$('statusFilter').innerHTML='<option value="">All statuses</option>'+optionList('');$('statusFilter').value=old;const sources=[...new Set(db.apps.map(a=>a.source).filter(Boolean))].sort();$('sourceFilter').innerHTML='<option value="">All sources</option>'+sources.map(s=>'<option>'+esc(s)+'</option>').join('');$('sourceFilter').value=sources.includes(os)?os:'';$('cvList').innerHTML=[...new Set(db.apps.map(a=>a.resume).filter(Boolean))].map(x=>'<option value="'+esc(x)+'"></option>').join('')}
+function registerRowActions(a){const id=esc(a.id),label=esc(a.company+' · '+a.role),closed=TERMINAL.has(a.status);
+ return '<div class="register-row-actions"><button type="button" class="small row-edit" data-open="'+id+'" aria-label="Edit '+label+'">Edit</button><button type="button" class="small row-close" data-close-id="'+id+'" aria-label="Close '+label+'" '+(closed?'disabled title="Already inactive"':'')+'>Close</button><button type="button" class="small row-delete" data-delete-id="'+id+'" aria-label="Delete '+label+'">Delete</button></div>'}
+async function closeRecord(id){if(!ready||saving)return;const a=getRec(id);if(!a||TERMINAL.has(a.status))return;
+ if(!confirm('Close '+a.company+' · '+a.role+' as Closed / No Response? Its history stays in the register, but active reminders and calendar entries stop.'))return;
+ const before={...a};a.status='Closed / No Response';a.stageSince=iso();a.updatedAt=new Date().toISOString();a.next='';a.nextDate='';
+ saving=true;try{const ok=await save();if(!ok){Object.assign(a,before);alert('The close action was not saved. The record was retained.')}render()}finally{saving=false}
+}
+async function deleteRecord(id){if(!ready||saving)return;const a=getRec(id);if(!a)return;
+ if(!confirm('Permanently delete '+a.company+' · '+a.role+'? This removes its saved documents, history, reminders and calendar entries.'))return;
+ const prior=db.apps;db.apps=prior.filter(x=>x.id!==id);saving=true;
+ try{const ok=await save();if(!ok){db.apps=prior;alert('Deletion was not saved. The record was retained.')}else if(active==='record'&&$('appId').value===id){setView('applications')}render()}finally{saving=false}
+}
+function renderApps(){const q=norm($('search').value),st=$('statusFilter').value,so=$('sourceFilter').value;const arr=sortedApps().filter(a=>(!q||norm([a.company,a.role,a.contact,a.source,a.next,a.resume].join(' ')).includes(q))&&(!st||a.status===st)&&(!so||a.source===so));$('appRows').innerHTML=arr.map(a=>'<tr><td>'+openRecordLink(a)+'</td><td>'+esc(a.source||'—')+'</td><td>'+esc(a.hourly?'$'+a.hourly.replace(/^\$/,''):'—')+'</td><td>'+esc(a.retainer||'—')+'</td><td>'+esc(a.date||'—')+'</td><td>'+esc(a.resume||'—')+'</td><td>'+esc(a.contact||'—')+'</td><td>'+selectStatus(a)+'</td><td>'+esc(a.next||'—')+'</td><td>'+esc(a.nextDate||'—')+'</td><td>'+jobLink(a)+'</td><td>'+registerRowActions(a)+'</td></tr>').join('');$('noApps').classList.toggle('hidden',arr.length>0);$('recordCount').textContent='Showing '+arr.length+' of '+db.apps.length+' records.'}
+function checkKey(d,i){return iso(d)+'_'+i}function taskChecked(d,i){return !!db.checks[checkKey(d,i)]}
+function render(){refreshStoredSchedules();fillFilters();renderSidebar();renderStats();renderCalendar();checkInterviewAlarms();renderApps();renderMetrics('resume','cvRows','cvEmpty',25);renderMetrics('source','sourceRows','sourceEmpty',20);renderTasks()}
+function readForm(){const a={id:$('appId').value};for(const k of FIELDS)a[k]=['extractText','jobText','notes','cvText','coverText','interviewNotes'].includes(k)?$(k).value:$(k).value.trim();for(const k of BOOLS)a[k]=$(k).checked;return a}
+function dirty(){return active==='record'&&JSON.stringify(readForm())!==formBaseline}
+function allowLeave(){return !dirty()||confirm('Discard unsaved changes to this application?')}
+function setView(name){active=name;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name&&(name!=='record'||!$('appId').value)));renderSidebar();$('mainScroll').scrollTop=0;window.scrollTo(0,0)}
+function navigate(name){if(!ready||saving||!allowLeave())return;if(name==='record')loadRecord();else setView(name)}
+function expandText(el){if(el.offsetParent===null)return;el.style.height='auto';el.style.height=Math.max(130,el.scrollHeight+3)+'px'}
+function expandVisible(){document.querySelectorAll('.fold textarea').forEach(expandText)}
+function loadRecord(a){if(!ready)return;const isNew=!a;a=a||{status:'To Apply',followupMode:'auto',stageSince:iso(),interviewAlarm:'15'};reschedule(a);
+ $('appForm').reset();$('appId').value=a.id||'';FIELDS.forEach(k=>$(k).value=a[k]||'');BOOLS.forEach(k=>$(k).checked=!!a[k]);$('status').value=a.status||'To Apply';formStatus=$('status').value;styleSelect($('status'));
+ $('recordEyebrow').textContent=isNew?'APPLICATION RECORD':'SAVED APPLICATION RECORD';$('recordTitle').textContent=isNew?'Add New Application Record':a.company+' · '+a.role;$('recordSubtitle').textContent=isNew?'Save a new opportunity or paste a job advertisement to extract details.':'Edit this saved application and its original documents.';$('deleteApp').classList.toggle('hidden',isNew);
+ $('extractResult').textContent='';$('recordFeedback').textContent='';document.querySelectorAll('#record details').forEach(d=>d.open=d.id==='extractFold'&&isNew);setView('record');refreshFormSchedule();refreshInterviewReminderPreview();renderTemplates('record');formBaseline=JSON.stringify(readForm());updateJobLink();showDuplicate();expandVisible();}
+function openRecord(id){if(!ready||saving||!allowLeave())return;const a=getRec(id);if(a)loadRecord(a)}
+function updateJobLink(){const u=safeUrl($('jobUrl').value),a=$('openJob');a.classList.toggle('hidden',!$('appId').value||!u);if(u)a.href=u;else a.removeAttribute('href')}
+function applyStage(a,previous){if(a.status==='To Apply'){if(previous&&previous!=='To Apply'){/* Keep historical facts unless corrected manually. */}return a}
+ if(!['Withdrawn','Closed / No Response'].includes(a.status))a.sent=true;
+ if(POSITIVE.has(a.status))a.replied=true;
+ if(a.status==='Interview')a.interviewed=true;
+ if(a.interviewed)a.replied=true;if(a.replied)a.sent=true;
+ if(a.sent&&!a.date)a.date=iso();return a}
+function stageChangedInForm(){const a=applyStage(readForm());if(a.status!==formStatus){a.stageSince=iso();$('stageSince').value=a.stageSince;formStatus=a.status}BOOLS.forEach(k=>$(k).checked=a[k]);$('date').value=a.date;styleSelect($('status'));refreshFormSchedule();refreshInterviewReminderPreview();showDuplicate()}
+function findDuplicates(a){let c=norm(a.company),r=norm(a.role),u=canonicalUrl(a.jobUrl||postingUrl(a.jobText));return db.apps.filter(b=>b.id!==a.id&&((c&&r&&norm(b.company)===c&&norm(b.role)===r)||(u&&canonicalUrl(b.jobUrl||postingUrl(b.jobText))===u)))}
+function showDuplicate(){const a=readForm(),dupes=findDuplicates(a),box=$('duplicateWarning');box.classList.toggle('hidden',!dupes.length);box.innerHTML=dupes.length?'<strong>Possible duplicate job posting</strong><div>Review '+dupes.length+' matching saved record'+(dupes.length===1?'':'s')+' before saving. Matching company and role or job URL:</div>'+dupes.slice(0,5).map(b=>'<div><a href="#record" data-open="'+esc(b.id)+'">'+esc(b.company)+' · '+esc(b.role)+'</a> — '+esc(b.status)+' · '+esc(b.date||'no application date')+'</div>').join(''):'';
+ return dupes;}
+async function commitForm(e){
+ e.preventDefault();if(!ready||saving)return;let a=readForm();if(!a.company||!a.role){$('recordFeedback').textContent='Company and role are required.';return}
+ if(a.jobUrl&&!safeUrl(a.jobUrl)){$('recordFeedback').textContent='Enter a valid http:// or https:// job URL.';return}
+ a.jobUrl=safeUrl(a.jobUrl);if(!a.jobText.trim()&&a.extractText.trim())a.jobText=a.extractText;if(a.interviewed)a.replied=true;if(a.replied)a.sent=true;
+ if(a.status!=='To Apply'&&!['Withdrawn','Closed / No Response'].includes(a.status))a.sent=true;if(POSITIVE.has(a.status))a.replied=true;if(a.status==='Interview')a.interviewed=true;
+ if(a.sent&&!a.date){$('recordFeedback').textContent='Enter the actual date of application before saving a submitted record.';$('date').focus();return}
+ const problem=followupError(a)||interviewError(a);if(problem){$('recordFeedback').textContent=problem;return}reschedule(a);
+ if(findDuplicates(a).length&&!confirm('Possible duplicate! Save anyway only if this is a separate posting or application.'))return;
+ const old=getRec(a.id);a.id=a.id||newId();a.createdAt=old?.createdAt||new Date().toISOString();a.updatedAt=new Date().toISOString();const idx=db.apps.findIndex(x=>x.id===a.id);if(idx>=0)db.apps[idx]=a;else db.apps.push(a);
+ saving=true;$('saveTop').disabled=true;const ok=await save();saving=false;$('saveTop').disabled=false;render();loadRecord(a);$('recordFeedback').textContent=ok?'Application saved.':'Application is in memory only. Back up now before closing.';
+}
+async function inlineStatus(id,status){const a=getRec(id);if(!a||a.status===status)return;const prev=a.status;a.status=status;a.stageSince=iso();applyStage(a,prev);reschedule(a);a.updatedAt=new Date().toISOString();await save();render()}
+function fieldGuess(t){
+ const result={};const label=(names)=>{const match=t.match(new RegExp('(?:^|\\n)\\s*(?:'+names+')\\s*[:：]\\s*([^\\r\\n]+)','i'));return match?.[1]?.trim()||''};
+ result.company=label('company(?: name)?|employer|organization|hiring company|client|business name');
+ result.role=label('job title|position(?: title)?|role|job role|title');
+ result.source=label('source(?: / platform)?|platform|job board');
+ result.jobUrl=label('job (?:posting )?(?:url|link)|url');result.jobUrl=safeUrl(result.jobUrl)||postingUrl(t)||'';
+ if(!result.source){const str=result.jobUrl+' '+t;for(const [re,n] of [[/onlinejobs\.ph/i,'OnlineJobs.ph'],[/linkedin\.com|linkedin jobs/i,'LinkedIn'],[/upwork\.com/i,'Upwork'],[/indeed\./i,'Indeed'],[/flexjobs\.com/i,'FlexJobs'],[/remote\.co\b/i,'Remote.co']])if(re.test(str)){result.source=n;break}}
+ // Conservative inference from short title-like lines; do not guess an employer from an unrelated sentence.
+ if(!result.role){const lines=t.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);result.role=lines.slice(0,10).find(s=>s.length<=100&&/\b(bookkeeper|bookkeeping|accounting assistant|accountant|accounts payable|accounts receivable|quickbooks specialist)\b/i.test(s)&&!/(?:responsibilities|experience|looking for|about us|job description|we are|apply|\b(?:years?|skills)\b|[.!?]$)/i.test(s))||''}
+ const hourly=label('hourly rate(?: \\(USD\\))?|rate per hour|hourly pay|pay per hour');
+ if(hourly&&/(?:USD|\$|^\d)/i.test(hourly)&&!/(?:PHP|₱|EUR|€|GBP|£|CAD|AUD)/i.test(hourly))result.hourly=hourly.replace(/^(?:USD\s*|\$\s*)/i,'').replace(/\s*(?:USD\b|\/\s*(?:hour|hr)\b|per hour\b).*$/i,'').trim();
+ if(!result.hourly){const m=t.match(/(?:USD\s*\$?|\$)\s*(\d+(?:\.\d+)?(?:\s*[-–]\s*\$?\s*\d+(?:\.\d+)?)?)\s*(?:USD\s*)?(?:\/\s*(?:hr|hour)\b|per\s+hour\b|an hour\b|hourly\b)/i);if(m)result.hourly=m[1]}
+ const ret=label('retainer(?: rate)?(?: \\(USD\\))?|monthly retainer|monthly pay|monthly rate');
+ if(ret&&!/(?:PHP|₱|EUR|€|GBP|£|CAD|AUD)/i.test(ret))result.retainer=ret;
+ if(!result.retainer){const m=t.match(/(?:USD\s*\$?|\$)\s*([\d,]+(?:\.\d+)?(?:\s*[-–]\s*\$?\s*[\d,]+(?:\.\d+)?)?)\s*(?:USD\s*)?(?:\/\s*(?:mo|month)\b|per\s+month\b|monthly\b)/i);if(m)result.retainer='$'+m[1]+'/month'}
+ const d=label('date of application|application date|date applied|applied on');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(new Date(d).valueOf()))result.date=d;
+ result.contact=label('contact(?: person)?|hiring manager|recruiter|contact email')||t.match(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/)?.[0]||'';
+ return Object.fromEntries(Object.entries(result).filter(([k,v])=>v));
+}
+function extract(){const t=$('extractText').value;if(!t.trim()){$('extractResult').textContent='Paste a job post first.';return}
+ const guess=fieldGuess(t),filled=[],skipped=[];for(const [k,v] of Object.entries(guess)){if(!$(k).value.trim()){$(k).value=v;if($(k).value)filled.push(k)}else if($(k).value.trim()!==v)skipped.push(k)}
+ if(!$('jobText').value.trim()||$('jobText').value===t)$('jobText').value=t;else if(confirm('Replace the saved full job advertisement with this pasted text?'))$('jobText').value=t;
+ $('extractResult').textContent=(filled.length?'Filled: '+filled.join(', ')+'. ':'No confident new fields found. ')+(skipped.length?'Kept existing values for: '+skipped.join(', ')+'. ':'')+'Review every field; ambiguous and missing details remain blank.';
+ updateJobLink();showDuplicate();expandVisible();}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const CSV_COLS=['recordType','id',...FIELDS,...BOOLS,'createdAt','updatedAt','metadata'];
+function csvEncode(v){let s=String(v??'');if(/^[\s]*[=+\-@\t\r]|^'/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csvDecode(s){return /^'(?:'|[\s]*[=+\-@\t\r])/.test(s)?s.slice(1):s}
+function csvBackup(){const records=db.apps.map(a=>({...a,recordType:'application'}));records.push({recordType:'tracker-metadata',metadata:JSON.stringify({version:6,checks:db.checks,weeklyMetrics:db.weeklyMetrics,alarmReceipts:db.alarmReceipts})});download('job-application-tracker-'+iso()+'.csv','\uFEFF'+[CSV_COLS.join(','),...records.map(r=>CSV_COLS.map(k=>csvEncode(r[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8');$('backupFeedback').textContent='CSV backup exported.'}
+function parseCSV(s){s=s.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}else if(c==='"'&&cell==='')q=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}if(q)throw Error('CSV contains an unclosed quoted field.');if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(c=>c!==''))}
+function fromCSV(s){let rows=parseCSV(s);if(!rows.length)throw Error('CSV is empty.');const headers=rows.shift().map(x=>x.trim());if(!headers.includes('company')||!headers.includes('role'))throw Error('CSV must have company and role columns. Use a tracker CSV backup.');
+ const generated=headers.includes('recordType')&&headers.includes('metadata');let apps=[],meta=null;for(const r of rows){if(r.length!==headers.length)throw Error('CSV column count is inconsistent.');const a=Object.fromEntries(headers.map((k,i)=>[k,generated?csvDecode(r[i]):r[i]]));if(generated&&a.recordType==='tracker-metadata'){meta=JSON.parse(a.metadata||'{}');continue}if(generated&&a.recordType!=='application')throw Error('Unrecognized CSV row type.');apps.push(a)}
+ return migrateState({apps,checks:meta?.checks||db.checks,weeklyMetrics:meta?.weeklyMetrics||db.weeklyMetrics,alarmReceipts:meta?.alarmReceipts||{}})}
+async function restore(e,kind){const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const txt=await f.text(),incoming=kind==='JSON'?migrateState(JSON.parse(txt)):fromCSV(txt);
+ if(!confirm('Restore '+incoming.apps.length+' applications? This replaces your current application register. Make a backup first if needed.'))return;
+ db=incoming;const ok=await save();render();$('backupFeedback').textContent=ok?kind+' restored: '+db.apps.length+' applications.':'Restore loaded in memory, but could not save locally. Export a backup now.';
+ }catch(err){$('backupFeedback').textContent='Could not restore '+kind+': '+err.message;alert('Could not restore: '+err.message)}}
+function bumpMetric(k){if(!ready)return;const m=weekMetrics();m[k]=(Number(m[k])||0)+1;save().then(render)}
+const TASKS=[
+ ["Discover 8–12 relevant vacancies","Search for remote QBO/bookkeeping roles and shortlist the best 3–5."],
+ ["Tailor one or more resumes","Match summary, skills and evidence to each selected job; save a version label."],
+ ["Submit 2–3 quality applications","Prioritize fit and complete each tracker record immediately."],
+ ["Networking touch","Send one thoughtful message or connection request to a relevant professional."],
+ ["Follow-up and tracker hygiene","Check due actions, update statuses, record replies and schedule next steps."],
+ ["Skill / interview practice","Practice QBO workflow explanations or a bookkeeping scenario for 20–30 minutes."]
+];
+const WEEKDAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const WEEKLY=[
+ ["Applications submitted","15","Count only completed submissions."],["Relevant jobs shortlisted","20–25","Save only roles that meet your core criteria."],["Networking touches","5","Personalized messages or meaningful conversations."],["LinkedIn improvements","2","Concrete profile or portfolio updates."],["Interview practice","3 sessions","Technical QBO and behavioral practice."],["Follow-up review","2 blocks","Midweek and Friday follow-up checks."],["Weekly review","1","Analyze funnel, sources, resume versions and next week's focus."]
+];
+const PLATFORMS=[
+ ["LinkedIn Jobs","Remote bookkeeping, QBO, accounting assistant and client referrals.","https://www.linkedin.com/jobs/"],
+ ["Upwork","Contract bookkeeping, monthly close, cleanup and QBO projects. Vet clients and scope carefully.","https://www.upwork.com/"],
+ ["OnlineJobs.ph","Philippines-based remote VA and bookkeeping roles; check employer legitimacy.","https://www.onlinejobs.ph/"],
+ ["Indeed","Remote bookkeeper, accounting clerk and AP/AR searches.","https://www.indeed.com/"],
+ ["FlexJobs","Curated remote and flexible roles; review subscription terms before paying.","https://www.flexjobs.com/"],
+ ["Remote.co","Remote-first company listings and career resources.","https://remote.co/"],
+ ["Virtual Vocations","Remote job listings; verify role details on the employer site.","https://www.virtualvocations.com/"],
+ ["Company career pages","Apply directly to bookkeeping firms, accounting practices and QBO-focused service providers.",""]
+];
+
+function renderTasks(){let d=iso(new Date());$('dailyPlan').innerHTML=[['Discovery · 45–60 min','Search platforms, shortlist 3–5 well-matched openings.'],['CV & application block · 60–90 min','Tailor evidence and submit 2–3 applications.'],['Networking · 20–30 min','Send one personalized note or connect with one relevant professional.'],['Follow-up & admin · 20 min','Review due dates, update status and schedule next action.'],['Skills / interview · 20–30 min','Practice a QBO workflow, bookkeeping scenario or interview answer.']].map(x=>`<div class="listline"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></div>`).join('');
+$('weeklyTargets').innerHTML=WEEKLY.map(x=>`<div class="listline"><div class="row"><strong>${x[0]}</strong><span class="pill blue">${x[1]}</span></div><div class="muted">${x[2]}</div></div>`).join('');
+$('weeklyChecklist').innerHTML=WEEKDAYS.map((day,di)=>{let date=weekStart();date.setDate(date.getDate()+di);let indices=di===0?[0,1,2,3,4,5]:di===1?[0,1,2,4,5]:di===2?[0,1,2,3,4,5]:di===3?[0,1,2,4,5]:[0,1,2,3,4,5];return `<div class="day"><strong>${day}<div class="sub">${iso(date)}</div></strong>${indices.map(i=>`<label class="task ${taskChecked(date,i)?'done':''}"><input type="checkbox" data-date="${iso(date)}" data-task="${i}" ${taskChecked(date,i)?'checked':''}><span class="taskname">${esc(TASKS[i][0])}</span></label>`).join('')}</div>`}).join('');
+$('platforms').innerHTML=PLATFORMS.map(p=>`<div class="day"><strong>${esc(p[0])}</strong><div class="muted" style="font-size:12px;margin:5px 0 10px">${esc(p[1])}</div>${p[2]?`<a href="${p[2]}" target="_blank" rel="noopener">Visit platform ↗</a>`:'<span class="muted">Search target companies directly</span>'}</div>`).join('')}
+
+$('calendarPrev').onclick=()=>shiftCalendar(-1);
+$('calendarNext').onclick=()=>shiftCalendar(1);
+$('calendarToday').onclick=()=>selectCalendarDay(iso());
+$('calendarGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-cal-day]');if(btn){selectCalendarDay(btn.dataset.calDay);document.querySelector('[data-cal-day="'+btn.dataset.calDay+'"]')?.focus({preventScroll:true})}});
+$('clearInterview').onclick=()=>{['interviewDate','interviewTime','interviewTimeZone'].forEach(id=>$(id).value='');refreshInterviewReminderPreview();$('recordFeedback').textContent='Interview schedule cleared. Save application to update the calendar.'};
+['interviewDate','interviewTime','interviewTimeZone','interviewAlarm'].forEach(id=>$(id).addEventListener('change',refreshInterviewReminderPreview));
+$('testInterviewChime').onclick=()=>enableAlarmSound(true);
+$('enableDesktopInterview').onclick=enableInterviewNotifications;
+$('alarmShowDashboard').onclick=()=>{if(!allowLeave())return;setView('dashboard');$('alarmTitle').scrollIntoView({block:'center',behavior:'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dismiss-alarm]');if(b)dismissAlarm(b.dataset.dismissAlarm)});
+window.addEventListener('focus',()=>checkInterviewAlarms());document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkInterviewAlarms()});setInterval(checkInterviewAlarms,15000);
+
+$('status').innerHTML=optionList('To Apply');$('appForm').addEventListener('submit',commitForm);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
+$('addTop').onclick=$('addApp').onclick=()=>navigate('record');
+$('savedSearch').oninput=renderSidebar;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openRecord(b.dataset.open);return}const close=e.target.closest('[data-close-id]');if(close){closeRecord(close.dataset.closeId);return}const del=e.target.closest('[data-delete-id]');if(del)deleteRecord(del.dataset.deleteId)});
+document.addEventListener('change',e=>{const el=e.target;if(el.matches('[data-status-id]')){styleSelect(el);inlineStatus(el.dataset.statusId,el.value)}else if(el.matches('[data-task]')){if(!ready)return;db.checks[(el.dataset.date||iso())+'_'+el.dataset.task]=el.checked;save().then(render)}});
+$('status').onchange=stageChangedInForm;
+$('interviewed').onchange=()=>{if($('interviewed').checked){$('replied').checked=$('sent').checked=true}refreshFormSchedule()};
+$('replied').onchange=()=>{if($('replied').checked)$('sent').checked=true;else $('interviewed').checked=false;refreshFormSchedule()};
+$('sent').onchange=()=>{if(!$('sent').checked){$('replied').checked=$('interviewed').checked=false}refreshFormSchedule()};
+$('appForm').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')expandText(e.target);if(['company','role','jobText','jobUrl'].includes(e.target.id)){showDuplicate();updateJobLink()}});
+document.querySelectorAll('.fold').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)expandVisible()}));
+window.addEventListener('resize',expandVisible);
+$('extractBtn').onclick=()=>{extract();refreshFormSchedule();renderTemplates('record')};
+['date','followupMode','firstFollowupDate','finalFollowupDate'].forEach(id=>$(id).addEventListener('change',refreshFormSchedule));
+$('logFollowup').onclick=logFollowup;
+$('showFollowupTemplates').onclick=()=>{$('recordTemplates').open=true;renderTemplates('record');$('recordTemplates').scrollIntoView({block:'start',behavior:'smooth'})};
+['company','role','contact'].forEach(id=>$(id).addEventListener('input',()=>{if($('recordTemplates').open)renderTemplates('record')}));
+$('recordTemplates').addEventListener('toggle',()=>{if($('recordTemplates').open)renderTemplates('record')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-template]');if(b)copyTemplate(b.dataset.template,b.dataset.scope)});
+renderTemplates('strategy');
+window.addEventListener('focus',()=>{if(ready&&!dirty())refreshDay()});
+setInterval(()=>{if(ready&&!dirty())refreshDay()},60000);
+
+$('cancelRecord').onclick=()=>navigate('applications');
+$('deleteApp').onclick=()=>deleteRecord($('appId').value);
+['search','statusFilter','sourceFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderApps));$('clearFilters').onclick=()=>{$('search').value=$('statusFilter').value=$('sourceFilter').value='';renderApps()};
+$('exportJson').onclick=()=>{download('job-application-tracker-'+iso()+'.json',JSON.stringify(db,null,2),'application/json');$('backupFeedback').textContent='JSON backup exported.'};
+$('exportCsv').onclick=csvBackup;$('importJsonBtn').onclick=()=>$('importJson').click();$('importCsvBtn').onclick=()=>$('importCsv').click();$('importJson').onchange=e=>restore(e,'JSON');$('importCsv').onchange=e=>restore(e,'CSV');
+$('logNetwork').onclick=()=>bumpMetric('network');$('logLinkedin').onclick=()=>bumpMetric('linkedin');$('logPractice').onclick=()=>bumpMetric('practice');$('resetMetrics').onclick=()=>{if(confirm('Reset this week’s activity counts?')){db.weeklyMetrics[iso(weekStart())]={week:iso(weekStart()),network:0,linkedin:0,practice:0};save().then(render)}};
+$('resetTasks').onclick=()=>{if(confirm('Clear this week’s checklist only?')){let start=weekStart();for(let i=0;i<5;i++){let d=new Date(start);d.setDate(d.getDate()+i);TASKS.forEach((_,j)=>delete db.checks[iso(d)+'_'+j])}save().then(render)}};
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+$('lockForm').addEventListener('submit',unlockTracker);
+$('accessCode').addEventListener('input',()=>{if(!unlocking)lockFeedback('')});
+$('localLockBtn').onclick=relockTracker;
+</script></body></html>

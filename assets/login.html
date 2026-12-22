@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter Your Access Code · Job Application Tracker</title>
+<link rel="stylesheet" href="/assets/login.css">
+<script src="/assets/login.js" defer></script>
+</head>
+<body>
+<main class="login-shell">
+ <section class="login-card" aria-labelledby="login-title">
+   <h1 id="login-title">Enter Your Access Code</h1>
+   <form id="login-form" novalidate>
+     <label class="sr-only" for="access-code">Access code</label>
+     <input id="access-code" name="access_code" type="password" maxlength="256" placeholder="Access code" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="login-feedback">
+     <p id="login-feedback" class="feedback" role="status" aria-live="polite"></p>
+     <button type="submit" id="login-submit"><span class="spinner" hidden aria-hidden="true"></span><span id="button-text">Unlock tracker</span></button>
+   </form>
+   <p class="app-name">Job Application Tracker</p>
+ </section>
+</main>
+</body>
+</html>
